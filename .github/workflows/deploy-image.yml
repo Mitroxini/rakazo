@@ -1,0 +1,159 @@
+# Fork-friendly amd64 publish for DigitalOcean / self-host droplets.
+# Keeps upstream publish-server-image.yml untouched (multi-arch + Depot + release tags).
+#
+# Publishes:
+#   ghcr.io/<lowercase-owner>/rakazo/app:latest
+#   ghcr.io/<lowercase-owner>/rakazo/app:sha-<short-sha>
+# Optional (workflow_dispatch only):
+#   ghcr.io/<lowercase-owner>/rakazo/computer:latest
+#   ghcr.io/<lowercase-owner>/rakazo/computer:sha-<short-sha>
+name: deploy-image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_computer:
+        description: Also build and push the computer image
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Build and push app (linux/amd64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - id: repo
+        # Image names must be lowercase; a repository's owner or name may not be.
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/app" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Log in to GHCR
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        with:
+          images: ${{ steps.repo.outputs.image }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      - id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: infra/compose/Dockerfile
+          platforms: linux/amd64
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # GET /health can report the exact source commit without a deployment-supplied override.
+          build-args: GIT_SHA=${{ github.sha }}
+          # When outputs is set, top-level push is ignored; keep push here.
+          # zstd unpacks with less CPU on small droplets than gzip.
+          outputs: type=image,oci-mediatypes=true,compression=zstd,push=true
+          cache-from: type=gha,scope=deploy-app-amd64
+          cache-to: type=gha,mode=max,scope=deploy-app-amd64
+          provenance: false
+          sbom: false
+
+      - name: Summarize published tags
+        env:
+          IMAGE: ${{ steps.repo.outputs.image }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### app"
+            echo ""
+            echo "Image: \`${IMAGE}\`"
+            echo ""
+            echo "Tags:"
+            echo "\`\`\`"
+            echo "${TAGS}"
+            echo "\`\`\`"
+            echo ""
+            echo "Digest: \`${DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  computer:
+    name: Build and push computer (linux/amd64)
+    if: github.event_name == 'workflow_dispatch' && inputs.build_computer
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - id: repo
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/computer" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Log in to GHCR
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        with:
+          images: ${{ steps.repo.outputs.image }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      - id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: infra/sandboxes/computer
+          file: infra/sandboxes/computer/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=deploy-computer-amd64
+          cache-to: type=gha,mode=max,scope=deploy-computer-amd64
+          provenance: false
+          sbom: false
+
+      - name: Summarize published tags
+        env:
+          IMAGE: ${{ steps.repo.outputs.image }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### computer"
+            echo ""
+            echo "Image: \`${IMAGE}\`"
+            echo ""
+            echo "Tags:"
+            echo "\`\`\`"
+            echo "${TAGS}"
+            echo "\`\`\`"
+            echo ""
+            echo "Digest: \`${DIGEST}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
