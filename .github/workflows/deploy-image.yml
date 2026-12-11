@@ -68,9 +68,9 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           # GET /health can report the exact source commit without a deployment-supplied override.
           build-args: GIT_SHA=${{ github.sha }}
-          # When outputs is set, top-level push is ignored; keep push here.
+          # When outputs is set, top-level push is ignored; push stays on the image output.
           # zstd unpacks with less CPU on small droplets than gzip.
-          outputs: type=image,oci-mediatypes=true,compression=zstd,push=true
+          outputs: type=image,name=${{ steps.repo.outputs.image }},oci-mediatypes=true,compression=zstd,push=true
           cache-from: type=gha,scope=deploy-app-amd64
           cache-to: type=gha,mode=max,scope=deploy-app-amd64
           provenance: false
