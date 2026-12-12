@@ -10296,6 +10296,10 @@ msgstr "Geen overeenkomende bots"
 msgid "No matching models"
 msgstr "Geen overeenkomende modellen"
 
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "No matching spaces"
+msgstr "Geen overeenkomende spaces"
+
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
 msgid "No matching tickets"
@@ -13355,6 +13359,10 @@ msgstr "skills.sh doorzoeken op “{0}”"
 #: apps/mobile/app/(settings)/skills.tsx
 msgid "Search skills.sh for “{query}”"
 msgstr "skills.sh doorzoeken op “{query}”"
+
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "Search spaces"
+msgstr "Spaces zoeken"
 
 #: apps/mobile/app/(settings)/approval-rule-add.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx

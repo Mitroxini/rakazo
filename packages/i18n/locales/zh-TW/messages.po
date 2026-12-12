@@ -10297,6 +10297,10 @@ msgstr "沒有符合的機器人"
 msgid "No matching models"
 msgstr "沒有符合的模型"
 
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "No matching spaces"
+msgstr "沒有符合的空間"
+
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
 msgid "No matching tickets"
@@ -13356,6 +13360,10 @@ msgstr "在 skills.sh 搜尋「{0}」"
 #: apps/mobile/app/(settings)/skills.tsx
 msgid "Search skills.sh for “{query}”"
 msgstr "在 skills.sh 搜尋「{query}」"
+
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "Search spaces"
+msgstr "搜尋空間"
 
 #: apps/mobile/app/(settings)/approval-rule-add.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
