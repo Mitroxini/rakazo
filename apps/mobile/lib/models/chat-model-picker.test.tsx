@@ -2021,7 +2021,7 @@ describe("several connections for one provider", () => {
     );
     const [title, message, choices] = mocks.alert.mock.lastCall!;
     expect(title).toBe("Disconnect OpenRouter (Work)?");
-    expect(message).toBe("This removes the connection from every client.");
+    expect(message).toBe("This removes the connection from every space.");
     await act(async () => choices[1].onPress());
     expect(mocks.rpc).toHaveBeenCalledWith("models/disconnect", {
       provider: "openrouter",
@@ -2104,7 +2104,7 @@ describe("connection screen targets", () => {
     await act(async () => buttonWithText("Disconnect")!.click());
     const [, message, choices] = mocks.alert.mock.lastCall!;
     expect(message).toBe(
-      "This removes the connection from every client.\n\nReconnecting will not restore the main model choice that uses this connection. Inbox may stop until you reconnect.",
+      "This removes the connection from every space.\n\nReconnecting will not restore the main model choice that uses this connection. Inbox may stop until you reconnect.",
     );
     await act(async () => choices[1].onPress());
     expect(mocks.rpc).toHaveBeenCalledWith("models/disconnect", {

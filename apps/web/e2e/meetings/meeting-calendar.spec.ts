@@ -39,7 +39,7 @@ test("a recurring meeting is scheduled and one occurrence can be skipped", async
   const first = events.first();
   const second = events.last();
   const sharingNotice = page.getByText(
-    "Choosing a join option shares transcripts with this Client.",
+    "Choosing a join option shares transcripts with this Space.",
   );
   await expect(sharingNotice).toHaveCount(0);
   await first.getByRole("button", { name: /^Design review,/ }).click();
