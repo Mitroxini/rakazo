@@ -6,8 +6,8 @@ describe("askActionLabel", () => {
   afterEach(() => resetI18nForTests());
 
   it.each([
-    ["allow", "created", "Create space"],
-    ["deny", "created", "Create space"],
+    ["allow", "created", "Create client"],
+    ["deny", "created", "Create client"],
     ["allow", "cancelled", "Cancel"],
     ["deny", "cancelled", "Cancel"],
   ] as const)("prioritizes %s's %s outcome", (id, outcome, expected) => {
@@ -31,7 +31,7 @@ describe("askActionLabel", () => {
     "labels the user's-computer allow from %s as covering the space",
     (label) => {
       expect(askActionLabel({ id: "allow", label }, { approval: true })).toBe(
-        "Allow in this space",
+        "Allow for this client",
       );
     },
   );

@@ -922,7 +922,7 @@ it.each([false, true])(
         "Approvals",
         "Vault",
         "Computers",
-        "Spaces",
+        "Clients",
         "Memory",
         "Voice",
         "Messaging",
@@ -955,7 +955,7 @@ it.each([false, true])(
         ["Computers", "/computers"],
         ["Memory", "/memory"],
         ["Messaging", "/messaging"],
-        ["Spaces", "/spaces"],
+        ["Clients", "/spaces"],
       ]) {
         events.length = 0;
         await view.press(title!);

@@ -716,7 +716,7 @@ it("says an account item's other Spaces choose their own bots, and offers none f
   await act(async () => button("Variable", menu("New item"))!.click());
   expect(dialog().getAttribute("data-bots")).toBe("Ada");
   expect(dialog().getAttribute("data-bots-note")).toBe(
-    "This limits only this Space's bots. Your other Spaces choose for their own.",
+    "This limits only this Client's bots. Your other Clients choose for their own.",
   );
   act(() => root.unmount());
   root = createRoot(container);
@@ -725,7 +725,7 @@ it("says an account item's other Spaces choose their own bots, and offers none f
   await act(async () => button("Variable", menu("New item"))!.click());
   expect(dialog().getAttribute("data-bots")).toBe("none");
   expect(dialog().getAttribute("data-bots-note")).toBe(
-    "This Space keeps its own vault, so its bots can't use account items.",
+    "This Client keeps its own vault, so its bots can't use account items.",
   );
 });
 
@@ -1474,7 +1474,7 @@ it.each([
   await settle();
   expect(state.rpc).toHaveBeenCalledWith("vault/list", { scope: "account" }, expect.anything());
   expect(state.rpc).toHaveBeenCalledWith("spaceSettings/overrides", undefined, expect.anything());
-  expect(container.textContent).toContain("This Space keeps its own vault.");
+  expect(container.textContent).toContain("This Client keeps its own vault.");
   expect(container.textContent).not.toContain("Something went wrong.");
   expect(button("Import CSV", menu("New item"))?.disabled).toBe(false);
 });
