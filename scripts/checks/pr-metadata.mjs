@@ -28,12 +28,10 @@ export function titleProblems(title) {
     : [];
 }
 
-export function bodyProblems(body) {
-  const text = body
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/```[\s\S]*?```/g, "")
-    // The fork's project tooling opens each description with a "Requested by" credit line.
-    .replace(/^\s*_Requested by .*_[ \t]*\n/, "");
+export function bodyProblems(description) {
+  // The fork's project tooling opens each description with a "Requested by" credit line.
+  const body = description.replace(/^(\s*<!--[^\n]*-->\s*)?_Requested by [^\n]*_[ \t]*\n/, "");
+  const text = body.replace(/<!--[\s\S]*?-->/g, "").replace(/```[\s\S]*?```/g, "");
   const found = sections(text);
   const names = found.map((section) => section.name);
   const missing = REQUIRED_SECTIONS.filter((name) => !names.includes(name));
