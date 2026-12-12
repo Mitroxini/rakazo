@@ -10296,6 +10296,10 @@ msgstr "Aucun bot correspondant"
 msgid "No matching models"
 msgstr "Aucun modèle correspondant"
 
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "No matching spaces"
+msgstr "Aucun espace correspondant"
+
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
 msgid "No matching tickets"
@@ -13355,6 +13359,10 @@ msgstr "Rechercher « {0} » sur skills.sh"
 #: apps/mobile/app/(settings)/skills.tsx
 msgid "Search skills.sh for “{query}”"
 msgstr "Rechercher « {query} » sur skills.sh"
+
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "Search spaces"
+msgstr "Rechercher des espaces"
 
 #: apps/mobile/app/(settings)/approval-rule-add.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx

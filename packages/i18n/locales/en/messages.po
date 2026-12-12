@@ -94,7 +94,7 @@ msgstr "{0, plural, one {# skill} other {# skills}}"
 #: apps/mobile/components/settings/space-availability.tsx
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "{0, plural, one {# space} other {# spaces}}"
-msgstr "{0, plural, one {# space} other {# spaces}}"
+msgstr "{0, plural, one {# client} other {# clients}}"
 
 #. placeholder {0}: ticked.length
 #: apps/web/src/pages/settings/ExportBotsDialog.tsx
@@ -424,7 +424,7 @@ msgstr "{count, plural, one {# skill} other {# skills}}"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{count, plural, one {Switch # bot to the space default?} other {Switch # bots to the space default?}}"
-msgstr "{count, plural, one {Switch # bot to the space default?} other {Switch # bots to the space default?}}"
+msgstr "{count, plural, one {Switch # bot to the client default?} other {Switch # bots to the client default?}}"
 
 #: apps/mobile/components/thread/thread-list-controls.tsx
 msgid "{count} agents working"
@@ -586,7 +586,7 @@ msgstr "{moreSteps, plural, one {and # more} other {and # more}}"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
-msgstr "{moved, plural, one {# bot now uses the space default.} other {# bots now use the space default.}}"
+msgstr "{moved, plural, one {# bot now uses the client default.} other {# bots now use the client default.}}"
 
 #: packages/i18n/src/billing.ts
 msgid "{multiple}× usage"
@@ -1127,7 +1127,7 @@ msgstr "1 hour"
 
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "1 space"
-msgstr "1 space"
+msgstr "1 client"
 
 #: apps/mobile/components/inbox/unread-jump-overlay.tsx
 msgid "1 unread"
@@ -1768,11 +1768,11 @@ msgstr "All set"
 #: apps/mobile/components/settings/space-availability.tsx
 #: apps/web/src/components/integrations/space-availability.tsx
 msgid "All spaces"
-msgstr "All spaces"
+msgstr "All clients"
 
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
 msgid "All Spaces"
-msgstr "All Spaces"
+msgstr "All Clients"
 
 #: apps/web/src/pages/space/ActivityList.tsx
 msgid "All statuses"
@@ -1819,7 +1819,7 @@ msgstr "Allow access"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Allow cross-space bot communication"
-msgstr "Allow cross-space bot communication"
+msgstr "Allow cross-client bot communication"
 
 #: packages/i18n/src/approval-action.ts
 msgid "Allow every site"
@@ -1828,7 +1828,7 @@ msgstr "Allow every site"
 #: apps/mobile/lib/cards/ask-action-label.ts
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allow in this space"
-msgstr "Allow in this space"
+msgstr "Allow for this client"
 
 #: apps/mobile/lib/voice/voice-clip.ts
 msgid "Allow microphone access to call a bot."
@@ -1887,7 +1887,7 @@ msgstr "Allowed domains"
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 msgid "Allowed in this space"
-msgstr "Allowed in this space"
+msgstr "Allowed for this client"
 
 #: apps/mobile/components/thread/message-bubble.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -2765,7 +2765,7 @@ msgstr "Bots can use each imported login until you change its Bots setting."
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Bots in every Space without their own provider stop using it."
-msgstr "Bots in every Space without their own provider stop using it."
+msgstr "Bots in every Client without their own provider stop using it."
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
@@ -3465,7 +3465,7 @@ msgstr "Choose your {home} folder, or a backup of it."
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting.ts
 msgid "Choosing a join option shares transcripts with this Space."
-msgstr "Choosing a join option shares transcripts with this Space."
+msgstr "Choosing a join option shares transcripts with this Client."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -4206,7 +4206,7 @@ msgstr "Conversations, names and searches are sent to store and recall context."
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Conversations, names, memories, searches and bot and Space IDs are sent to store and recall context."
-msgstr "Conversations, names, memories, searches and bot and Space IDs are sent to store and recall context."
+msgstr "Conversations, names, memories, searches and bot and Client IDs are sent to store and recall context."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/mobile/components/integrations/mcp-oauth-client-group.tsx
@@ -4644,7 +4644,7 @@ msgstr "Could not create section"
 #: apps/mobile/app/new-space.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Could not create space"
-msgstr "Could not create space"
+msgstr "Could not create client"
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
@@ -4720,7 +4720,7 @@ msgstr "Could not delete skill"
 #: apps/mobile/app/index.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Could not delete space"
-msgstr "Could not delete space"
+msgstr "Could not delete client"
 
 #: apps/mobile/app/pages.tsx
 msgid "Could not delete the page."
@@ -4855,7 +4855,7 @@ msgstr "Could not invite"
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 msgid "Could not leave space"
-msgstr "Could not leave space"
+msgstr "Could not leave client"
 
 #: apps/mobile/app/(settings)/computers.tsx
 #: apps/mobile/app/(settings)/space.tsx
@@ -5364,7 +5364,7 @@ msgstr "Could not rename section"
 
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 msgid "Could not rename space"
-msgstr "Could not rename space"
+msgstr "Could not rename client"
 
 #: apps/mobile/app/pages.tsx
 msgid "Could not rename the page."
@@ -5558,7 +5558,7 @@ msgstr "Could not save the credential"
 
 #: apps/mobile/lib/inbox/use-inbox.ts
 msgid "Could not save the default space"
-msgstr "Could not save the default space"
+msgstr "Could not save the default client"
 
 #: apps/mobile/lib/api/api-server.ts
 msgid "Could not save the previous server session"
@@ -5759,7 +5759,7 @@ msgstr "Could not switch servers"
 #: apps/mobile/components/inbox/organization-menu.tsx
 #: apps/mobile/lib/spaces/organizations.ts
 msgid "Could not switch spaces"
-msgstr "Could not switch spaces"
+msgstr "Could not switch clients"
 
 #: apps/web/src/pages/shell/computers/use-computer-controls.tsx
 msgid "Could not take control"
@@ -6117,7 +6117,7 @@ msgstr "Create section"
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Create space"
-msgstr "Create space"
+msgstr "Create client"
 
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
@@ -6521,7 +6521,7 @@ msgstr "Delete section"
 #: apps/mobile/components/inbox/inbox-render-item.tsx
 #: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 msgid "Delete space"
-msgstr "Delete space"
+msgstr "Delete client"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/web/src/components/vault/VaultImport.tsx
@@ -6540,7 +6540,7 @@ msgstr "Delete this shared login and its session?"
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Delete this Space's credentials?"
-msgstr "Delete this Space's credentials?"
+msgstr "Delete this Client's credentials?"
 
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
@@ -6787,7 +6787,7 @@ msgstr "Disconnect Self-hosted"
 
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Disconnect this Space's memory provider?"
-msgstr "Disconnect this Space's memory provider?"
+msgstr "Disconnect this Client's memory provider?"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Disconnect your memory provider?"
@@ -7316,7 +7316,7 @@ msgstr "Every {n} hours at :{minute}"
 
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot in a space reads its memory and keeps it up to date."
-msgstr "Every bot in a space reads its memory and keeps it up to date."
+msgstr "Every bot in a client reads its memory and keeps it up to date."
 
 #: apps/web/src/pages/settings/SharedNotesSettings.tsx
 msgid "Every bot reads this memory and keeps it up to date."
@@ -7360,7 +7360,7 @@ msgstr "Everyone here sees its chats, bots and memory"
 #: apps/mobile/app/(settings)/messaging.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
 msgid "Everyone in this bot's space can read the chats it gets from {app}."
-msgstr "Everyone in this bot's space can read the chats it gets from {app}."
+msgstr "Everyone in this bot's client can read the chats it gets from {app}."
 
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 msgid "Everyone's computers run on"
@@ -7785,7 +7785,7 @@ msgstr "Get notified when this Bot finishes or needs input"
 #: apps/mobile/app/meetings.tsx
 #: apps/web/src/pages/shell/meetings/meetings-dialog.tsx
 msgid "Get permission to record and share the transcript with this Space."
-msgstr "Get permission to record and share the transcript with this Space."
+msgstr "Get permission to record and share the transcript with this Client."
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/OnboardingChecklist.tsx
@@ -8795,7 +8795,7 @@ msgstr "Leave meeting"
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 msgid "Leave space"
-msgstr "Leave space"
+msgstr "Leave client"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
@@ -9543,7 +9543,7 @@ msgstr "Messages, files, bot instructions, memories and connected-app content ar
 
 #: apps/mobile/lib/settings/ai-consent.ts
 msgid "Messages, files, bot instructions, memories and connected-app content are sent when a helper or backup model uses it. Not now: bots in this Space won't use it."
-msgstr "Messages, files, bot instructions, memories and connected-app content are sent when a helper or backup model uses it. Not now: bots in this Space won't use it."
+msgstr "Messages, files, bot instructions, memories and connected-app content are sent when a helper or backup model uses it. Not now: bots in this Client won't use it."
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
@@ -10055,7 +10055,7 @@ msgstr "New password"
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "New private space"
-msgstr "New private space"
+msgstr "New private client"
 
 #: apps/mobile/app/collections/index.tsx
 #: apps/mobile/lib/collections/crm-sheets.tsx
@@ -10090,7 +10090,7 @@ msgstr "New skill"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "New space"
-msgstr "New space"
+msgstr "New client"
 
 #: apps/mobile/app/board.tsx
 #: apps/mobile/lib/board/new-ticket-sheet.tsx
@@ -10295,6 +10295,10 @@ msgstr "No matching bots"
 #: apps/web/src/pages/shell/chat/chat-model-picker.tsx
 msgid "No matching models"
 msgstr "No matching models"
+
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "No matching spaces"
+msgstr "No matching clients"
 
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
@@ -10517,11 +10521,11 @@ msgstr "Not imported"
 
 #: apps/mobile/app/space-members.tsx
 msgid "Not in {organization}. They'll only see this Space."
-msgstr "Not in {organization}. They'll only see this Space."
+msgstr "Not in {organization}. They'll only see this Client."
 
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
 msgid "Not in {organizationName}. They'll only see this Space."
-msgstr "Not in {organizationName}. They'll only see this Space."
+msgstr "Not in {organizationName}. They'll only see this Client."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not in Rakazo's catalog"
@@ -12359,7 +12363,7 @@ msgstr "Remove end date"
 #: apps/web/src/pages/plugins/manage-view.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
 msgid "Remove from every space?"
-msgstr "Remove from every space?"
+msgstr "Remove from every client?"
 
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove Git event"
@@ -13356,6 +13360,10 @@ msgstr "Search skills.sh for “{0}”"
 msgid "Search skills.sh for “{query}”"
 msgstr "Search skills.sh for “{query}”"
 
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "Search spaces"
+msgstr "Search clients"
+
 #: apps/mobile/app/(settings)/approval-rule-add.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
 msgid "Search tools"
@@ -13660,7 +13668,7 @@ msgstr "Settings for {0}"
 #: apps/mobile/app/(settings)/spaces.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 msgid "Settings for this Space"
-msgstr "Settings for this Space"
+msgstr "Settings for this Client"
 
 #: apps/mobile/components/cards/change-undo.tsx
 #: apps/web/src/components/messages/AskCard.tsx
@@ -13762,7 +13770,7 @@ msgstr "Share to"
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "Share transcript with Space"
-msgstr "Share transcript with Space"
+msgstr "Share transcript with Client"
 
 #: apps/web/src/components/call/AiDataConsentDialog.tsx
 msgid "Share voice data with {name}?"
@@ -14095,7 +14103,7 @@ msgstr "Site"
 #: apps/mobile/app/computer.tsx
 #: apps/web/src/pages/shell/computers/computer-overlay.tsx
 msgid "Sites you sign in to stay signed in for everyone in this space"
-msgstr "Sites you sign in to stay signed in for everyone in this space"
+msgstr "Sites you sign in to stay signed in for everyone in this client"
 
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 msgid "Size"
@@ -14300,36 +14308,36 @@ msgstr "Source"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Space"
-msgstr "Space"
+msgstr "Client"
 
 #: apps/mobile/components/inbox/inbox-render-item.tsx
 msgid "Space actions for {name}"
-msgstr "Space actions for {name}"
+msgstr "Client actions for {name}"
 
 #: apps/mobile/app/new-space.tsx
 msgid "Space created"
-msgstr "Space created"
+msgstr "Client created"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/meeting-status.ts
 msgid "Space limit reached"
-msgstr "Space limit reached"
+msgstr "Client limit reached"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Spaces"
-msgstr "Spaces"
+msgstr "Clients"
 
 #: apps/mobile/app/(settings)/spaces.tsx
 #: apps/web/src/pages/settings/settings-nav.ts
 msgid "Spaces keep work apart. Bots, chats, memory and computers never cross between them."
-msgstr "Spaces keep work apart. Bots, chats, memory and computers never cross between them."
+msgstr "Each client's work stays apart. Bots, chats, memory and computers never cross between clients."
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 msgid "Spaces only they use pass to you."
-msgstr "Spaces only they use pass to you."
+msgstr "Clients only they use pass to you."
 
 #: apps/mobile/components/thread/message-row.tsx
 msgid "Speak message"
@@ -14861,7 +14869,7 @@ msgstr "The bot couldn't reply because its provider's weekly limit was reached."
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 msgid "The bot's browser stays signed in for everyone in this space"
-msgstr "The bot's browser stays signed in for everyone in this space"
+msgstr "The bot's browser stays signed in for everyone in this client"
 
 #: apps/web/src/lib/calls/dictation.ts
 msgid "The browser keeps dropping the microphone. Start dictation again to retry."
@@ -15240,7 +15248,7 @@ msgstr "This item is blocked for bots. Allow it in the Vault, or dismiss the req
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "This limits only this Space's bots. Your other Spaces choose for their own."
-msgstr "This limits only this Space's bots. Your other Spaces choose for their own."
+msgstr "This limits only this Client's bots. Your other Clients choose for their own."
 
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "this Mac"
@@ -15354,7 +15362,7 @@ msgstr "This removes every message and stops current work. The bot, computer, me
 #: apps/mobile/lib/models/model-disconnect.ts
 #: apps/web/src/pages/model-settings/ModelSettingsOverlay.tsx
 msgid "This removes the connection from every space."
-msgstr "This removes the connection from every space."
+msgstr "This removes the connection from every client."
 
 #: apps/web/src/pages/space/Calendar.tsx
 msgid "This removes the entry from your calendar."
@@ -15366,7 +15374,7 @@ msgstr "This removes the label from all conversations without deleting any email
 
 #: apps/mobile/app/index.tsx
 msgid "This removes the space for everyone."
-msgstr "This removes the space for everyone."
+msgstr "This removes the client for everyone."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
@@ -15420,12 +15428,12 @@ msgstr "This setup link is invalid or expired."
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "This Space keeps its own vault, so its bots can't use account items."
-msgstr "This Space keeps its own vault, so its bots can't use account items."
+msgstr "This Client keeps its own vault, so its bots can't use account items."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
 msgid "This Space keeps its own vault. Its bots save and use items there, not here: open the Space's settings, then Vault."
-msgstr "This Space keeps its own vault. Its bots save and use items there, not here: open the Space's settings, then Vault."
+msgstr "This Client keeps its own vault. Its bots save and use items there, not here: open the Client's settings, then Vault."
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
@@ -16197,7 +16205,7 @@ msgstr "Use Rakazo credits"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
-msgstr "Use space default"
+msgstr "Use client default"
 
 #: apps/web/src/lib/routines/routine-draft.ts
 msgid "Use up to {ROUTINE_EVENT_CONTAINS_MAX} words or phrases of at most {ROUTINE_EVENT_PHRASE_MAX_LENGTH} characters each."
@@ -16541,7 +16549,7 @@ msgstr "What about its memories?"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What can this space use?"
-msgstr "What can this space use?"
+msgstr "What can this client use?"
 
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
@@ -16947,7 +16955,7 @@ msgstr "Your OpenRouter"
 
 #: apps/web/src/components/spaces/SharedSpaceRules.tsx
 msgid "Your other spaces stay private"
-msgstr "Your other spaces stay private"
+msgstr "Your other clients stay private"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"

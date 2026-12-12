@@ -180,7 +180,7 @@ test("bot creation, editing, and deletion persist", async ({ page }, testInfo) =
   for (const name of [
     "Read replies aloud",
     "Daily check-ins on unfinished work",
-    "Allow cross-space bot communication",
+    "Allow cross-client bot communication",
     "Manage other bots",
   ])
     await expect(settings.getByRole("switch", { name, exact: true })).toHaveCount(0);

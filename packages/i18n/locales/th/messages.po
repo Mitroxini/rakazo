@@ -10290,6 +10290,10 @@ msgstr "ไม่มีบอทที่ตรงกัน"
 msgid "No matching models"
 msgstr "ไม่มีโมเดลที่ตรงกัน"
 
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "No matching spaces"
+msgstr "ไม่มีสเปซที่ตรงกัน"
+
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
 msgid "No matching tickets"
@@ -13349,6 +13353,10 @@ msgstr "ค้นหา “{0}” ใน skills.sh"
 #: apps/mobile/app/(settings)/skills.tsx
 msgid "Search skills.sh for “{query}”"
 msgstr "ค้นหา “{query}” ใน skills.sh"
+
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "Search spaces"
+msgstr "ค้นหาสเปซ"
 
 #: apps/mobile/app/(settings)/approval-rule-add.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx

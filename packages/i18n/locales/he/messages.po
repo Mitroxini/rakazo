@@ -10296,6 +10296,10 @@ msgstr "אין בוטים תואמים"
 msgid "No matching models"
 msgstr "אין מודלים תואמים"
 
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "No matching spaces"
+msgstr "אין מרחבים תואמים"
+
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
 msgid "No matching tickets"
@@ -13355,6 +13359,10 @@ msgstr "חיפוש “{0}” ב-skills.sh"
 #: apps/mobile/app/(settings)/skills.tsx
 msgid "Search skills.sh for “{query}”"
 msgstr "חיפוש “{query}” ב-skills.sh"
+
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "Search spaces"
+msgstr "חיפוש מרחבים"
 
 #: apps/mobile/app/(settings)/approval-rule-add.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx

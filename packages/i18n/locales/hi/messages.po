@@ -10296,6 +10296,10 @@ msgstr "कोई मेल खाता बॉट नहीं"
 msgid "No matching models"
 msgstr "कोई मेल खाता मॉडल नहीं"
 
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "No matching spaces"
+msgstr "कोई मेल खाता स्पेस नहीं"
+
 #: apps/mobile/app/board.tsx
 #: apps/web/src/pages/space/Board.tsx
 msgid "No matching tickets"
@@ -13355,6 +13359,10 @@ msgstr "skills.sh में “{0}” खोजें"
 #: apps/mobile/app/(settings)/skills.tsx
 msgid "Search skills.sh for “{query}”"
 msgstr "skills.sh में “{query}” खोजें"
+
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
+msgid "Search spaces"
+msgstr "स्पेस खोजें"
 
 #: apps/mobile/app/(settings)/approval-rule-add.tsx
 #: apps/web/src/components/settings/ApprovalRulesSettings.tsx
