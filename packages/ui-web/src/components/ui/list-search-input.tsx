@@ -1,7 +1,7 @@
-import { Search } from "lucide-react";
-import type { Ref } from "react";
+import { Search, X } from "lucide-react";
+import type { KeyboardEventHandler, Ref } from "react";
 import { CommandInput } from "./command";
-import { InputGroup, InputGroupAddon } from "./input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton } from "./input-group";
 
 export function ListSearchInput({
   query,
@@ -11,6 +11,8 @@ export function ListSearchInput({
   inputRef,
   command = false,
   type = "text",
+  clearLabel,
+  onKeyDown,
 }: {
   query: string;
   setQuery: (query: string) => void;
@@ -19,6 +21,9 @@ export function ListSearchInput({
   inputRef?: Ref<HTMLInputElement>;
   command?: boolean;
   type?: "text" | "search";
+  /** When set, a clear control appears while the query is non-empty. */
+  clearLabel?: string;
+  onKeyDown?: KeyboardEventHandler<HTMLInputElement>;
 }) {
   const shared = {
     ref: inputRef,
@@ -26,6 +31,7 @@ export function ListSearchInput({
     "aria-label": label,
     placeholder,
     autoComplete: "off",
+    onKeyDown,
   };
 
   if (command) return <CommandInput {...shared} onValueChange={setQuery} />;
@@ -42,6 +48,13 @@ export function ListSearchInput({
         className="min-w-0 flex-1 bg-transparent py-1 pr-2 text-body outline-none disabled:cursor-not-allowed disabled:opacity-50"
         onChange={(event) => setQuery(event.target.value)}
       />
+      {clearLabel && query ? (
+        <InputGroupAddon align="inline-end" className="pl-0!">
+          <InputGroupButton size="icon-xs" aria-label={clearLabel} onClick={() => setQuery("")}>
+            <X className="size-3.5" aria-hidden="true" />
+          </InputGroupButton>
+        </InputGroupAddon>
+      ) : null}
     </InputGroup>
   );
 }
