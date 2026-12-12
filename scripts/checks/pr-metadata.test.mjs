@@ -60,6 +60,8 @@ test("keeps catalog edits out of feature pull requests unless a language is adde
   const catalog = { status: "M", path: "packages/i18n/locales/de/messages.po" };
   const code = { status: "M", path: "apps/web/src/App.tsx" };
   assert.equal(scopeProblems("Show pins", [catalog, code]).length, 1);
+  const english = { status: "M", path: "packages/i18n/locales/en/messages.po" };
+  assert.deepEqual(scopeProblems("Rename the app", [english, code]), []);
   assert.deepEqual(scopeProblems("Translate new strings", [catalog]), []);
   assert.deepEqual(
     scopeProblems("Add Polish", [
