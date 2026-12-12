@@ -13,6 +13,7 @@ const ALLOWED_EMAIL =
   /(?:@users\.noreply\.github\.com|^noreply@anthropic\.com|@example\.(?:com|org|net)|@rakazo\.example)$/i;
 const RELEASE_TITLE = /^Release v\d+\.\d+\.\d+$/;
 const CATALOG = /(?:^|\/)locales\/[^/]+\/messages\.po$/;
+const ENGLISH_CATALOG = /(?:^|\/)locales\/en\/messages\.po$/;
 
 function sections(body) {
   return [...body.matchAll(/^## +(.+?)\s*$/gm)].map((match) => ({
@@ -81,7 +82,10 @@ export function scopeProblems(title, files) {
       "Scope: only the release pull request edits CHANGELOG.md; describe the change in ## What and ## Risk instead.",
     );
   }
-  const catalogs = files.filter((file) => CATALOG.test(file.path));
+  // This fork renames English UI copy by overriding msgstr in the en catalog, alongside the specs that read it.
+  const catalogs = files.filter(
+    (file) => CATALOG.test(file.path) && !ENGLISH_CATALOG.test(file.path),
+  );
   const addsLanguage = catalogs.some((file) => file.status === "A");
   const translationOnly = files.every((file) => CATALOG.test(file.path));
   if (catalogs.length > 0 && !addsLanguage && !translationOnly) {
