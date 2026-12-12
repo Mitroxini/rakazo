@@ -408,12 +408,12 @@ it("offers Ask first for any login, and shows it on the item", async () => {
     ),
   );
   expect([...container.querySelectorAll('[role="row"]')].map((row) => row.textContent)).toContain(
-    "Bots | This Space keeps its own vault, so its bots can't use account items.",
+    "Bots | This Client keeps its own vault, so its bots can't use account items.",
   );
 });
 
 it("says under the bots what a choice covers, or why none can be made", async () => {
-  const note = "This limits only this Space's bots. Your other Spaces choose for their own.";
+  const note = "This limits only this Client's bots. Your other Clients choose for their own.";
   const editor = (item: BotSecretMetadata, bots?: { id: string; name: string }[]) => {
     mounts += 1;
     return act(async () =>
