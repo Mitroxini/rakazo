@@ -16,6 +16,12 @@ test("accepts a plain title and the standard sections", () => {
   assert.deepEqual(bodyProblems(body), []);
 });
 
+test("accepts a leading requested-by credit line", () => {
+  const credited = `<!-- attribution -->\n_Requested by **Someone** · [thread](https://example.com)_\n\n${body}`;
+  assert.deepEqual(bodyProblems(credited), []);
+  assert.match(bodyProblems(`Intro.\n\n${body}`).join(), /start with the ## What/);
+});
+
 test("rejects a type prefix in the title", () => {
   assert.equal(titleProblems("feat(web): add pins").length, 1);
   assert.equal(titleProblems("[Bug] Pins vanish").length, 1);

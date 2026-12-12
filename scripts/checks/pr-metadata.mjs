@@ -29,7 +29,11 @@ export function titleProblems(title) {
 }
 
 export function bodyProblems(body) {
-  const text = body.replace(/<!--[\s\S]*?-->/g, "").replace(/```[\s\S]*?```/g, "");
+  const text = body
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/```[\s\S]*?```/g, "")
+    // The fork's project tooling opens each description with a "Requested by" credit line.
+    .replace(/^\s*_Requested by .*_[ \t]*\n/, "");
   const found = sections(text);
   const names = found.map((section) => section.name);
   const missing = REQUIRED_SECTIONS.filter((name) => !names.includes(name));
