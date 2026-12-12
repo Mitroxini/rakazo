@@ -919,7 +919,14 @@ export function AuthFrame({
         >
           {leading ? <div className="mb-4 self-start">{leading}</div> : null}
           <div className={surface ? "flex w-full flex-col items-center" : "contents"}>
-            <img src="/anto-mark.svg" alt="" width={43} height={74} data-rakazo-logo="" />
+            <img
+              src="/anto-app-icon.svg"
+              alt=""
+              width={74}
+              height={74}
+              className="rounded-[18px]"
+              data-rakazo-logo=""
+            />
             <h1
               aria-live="polite"
               className={
