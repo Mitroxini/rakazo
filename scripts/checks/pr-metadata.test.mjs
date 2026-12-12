@@ -56,6 +56,16 @@ test("keeps CHANGELOG.md to release pull requests", () => {
   assert.deepEqual(scopeProblems("Release v1.2.3", files), []);
 });
 
+test("lets upstream sync merges carry upstream's changelog and catalog edits", () => {
+  const files = [
+    { status: "M", path: "CHANGELOG.md" },
+    { status: "M", path: "packages/i18n/locales/de/messages.po" },
+    { status: "M", path: "apps/web/src/App.tsx" },
+  ];
+  assert.deepEqual(scopeProblems("Sync with upstream (v0.27.0)", files), []);
+  assert.equal(scopeProblems("Sync pins", files).length, 2);
+});
+
 test("keeps catalog edits out of feature pull requests unless a language is added", () => {
   const catalog = { status: "M", path: "packages/i18n/locales/de/messages.po" };
   const code = { status: "M", path: "apps/web/src/App.tsx" };

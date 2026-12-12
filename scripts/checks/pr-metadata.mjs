@@ -12,6 +12,8 @@ const EMAIL = /\b[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}\b/gi;
 const ALLOWED_EMAIL =
   /(?:@users\.noreply\.github\.com|^noreply@anthropic\.com|@example\.(?:com|org|net)|@rakazo\.example)$/i;
 const RELEASE_TITLE = /^Release v\d+\.\d+\.\d+$/;
+// This fork pulls upstream in with merge PRs, which carry upstream's own changelog and catalog edits.
+const UPSTREAM_SYNC_TITLE = /^Sync with upstream\b/;
 const CATALOG = /(?:^|\/)locales\/[^/]+\/messages\.po$/;
 const ENGLISH_CATALOG = /(?:^|\/)locales\/en\/messages\.po$/;
 
@@ -77,6 +79,7 @@ export function privacyProblems(text) {
 /** `files` is a list of `{ status, path }` from `git diff --name-status`, status A, M, D or R. */
 export function scopeProblems(title, files) {
   const problems = [];
+  if (UPSTREAM_SYNC_TITLE.test(title)) return problems;
   if (files.some((file) => file.path === "CHANGELOG.md") && !RELEASE_TITLE.test(title)) {
     problems.push(
       "Scope: only the release pull request edits CHANGELOG.md; describe the change in ## What and ## Risk instead.",
