@@ -25,6 +25,24 @@ vi.mock("@rakazo/ui-web", () => ({
   >) => <div {...props}>{children}</div>,
   DialogTitle: ({ children }: { children?: ReactNode }) => <h2>{children}</h2>,
   DialogDescription: ({ children }: { children?: ReactNode }) => <p>{children}</p>,
+  ListSearchInput: ({
+    query,
+    setQuery,
+    label,
+    placeholder,
+  }: {
+    query: string;
+    setQuery: (value: string) => void;
+    label: string;
+    placeholder: string;
+  }) => (
+    <input
+      value={query}
+      onChange={(event) => setQuery(event.target.value)}
+      aria-label={label}
+      placeholder={placeholder}
+    />
+  ),
 }));
 
 vi.mock("./AccountSettingsOverlay", () => ({
