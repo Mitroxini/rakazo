@@ -28,7 +28,9 @@ export function titleProblems(title) {
     : [];
 }
 
-export function bodyProblems(body) {
+export function bodyProblems(description) {
+  // The fork's project tooling opens each description with a "Requested by" credit line.
+  const body = description.replace(/^(\s*<!--[^\n]*-->\s*)?_Requested by [^\n]*_[ \t]*\n/, "");
   const text = body.replace(/<!--[\s\S]*?-->/g, "").replace(/```[\s\S]*?```/g, "");
   const found = sections(text);
   const names = found.map((section) => section.name);
