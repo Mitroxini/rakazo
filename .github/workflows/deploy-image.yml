@@ -131,8 +131,8 @@ jobs:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
           if [ -z "$DEPLOY_HOST" ]; then exit 0; fi
-          # The droplet serves a self-signed certificate on its IP address.
-          curl --retry 10 --retry-delay 6 --retry-all-errors -fsSk -o /dev/null -w "%{http_code}\n" "https://${DEPLOY_HOST}/"
+          # The IP address has a self-signed certificate and redirects to the site's domain.
+          curl --retry 10 --retry-delay 6 --retry-all-errors -fsSkL -o /dev/null -w "%{http_code}\n" "https://${DEPLOY_HOST}/"
 
   computer:
     name: Build and push computer (linux/amd64)
