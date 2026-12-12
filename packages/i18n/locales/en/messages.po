@@ -1193,7 +1193,7 @@ msgstr "A selected workspace file cannot be imported. Untick it and try again."
 
 #: apps/mobile/app/paywall.tsx
 msgid "A subscription is required to use Rakazo."
-msgstr "A subscription is required to use Rakazo."
+msgstr "A subscription is required to use Anto."
 
 #: apps/mobile/app/(settings)/labs.tsx
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
@@ -1708,7 +1708,7 @@ msgstr "AI included"
 
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "AI included with Rakazo"
-msgstr "AI included with Rakazo"
+msgstr "AI included with Anto"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
 msgid "AI models"
@@ -1849,7 +1849,7 @@ msgstr "Allow phones to connect"
 
 #: apps/web/src/lib/calls/dictation.ts
 msgid "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
-msgstr "Allow Rakazo to use Speech Recognition and the microphone in System Settings."
+msgstr "Allow Anto to use Speech Recognition and the microphone in System Settings."
 
 #: apps/mobile/lib/calls/call-session.ts
 #: apps/mobile/lib/composer/composer-dictation.ts
@@ -3452,11 +3452,11 @@ msgstr "Choose folder"
 #: apps/web/src/components/billing/CreditChoice.tsx
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use Rakazo"
-msgstr "Choose how to use Rakazo"
+msgstr "Choose how to use Anto"
 
 #: apps/mobile/lib/api/client-update.ts
 msgid "Choose where you installed Rakazo."
-msgstr "Choose where you installed Rakazo."
+msgstr "Choose where you installed Anto."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -4023,7 +4023,7 @@ msgstr "Connect your AI"
 #. js-lingui-explicit-id
 #: packages/i18n/src/run-error.ts
 msgid "Connect your own API key in Models or choose Rakazo credits in Billing."
-msgstr "Connect your own API key in Models or choose Rakazo credits in Billing."
+msgstr "Connect your own API key in Models or choose Anto credits in Billing."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -7174,7 +7174,7 @@ msgstr "Ends in {reset}"
 
 #: apps/web/src/pages/shell/composer/github-star-prompt.tsx
 msgid "Enjoying Rakazo?"
-msgstr "Enjoying Rakazo?"
+msgstr "Enjoying Anto?"
 
 #: packages/i18n/src/user-error.ts
 msgid "Enter a password"
@@ -8147,7 +8147,7 @@ msgstr "How to upgrade"
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "How will you use Rakazo?"
-msgstr "How will you use Rakazo?"
+msgstr "How will you use Anto?"
 
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 msgid "http://127.0.0.1:8000/v1"
@@ -8303,7 +8303,7 @@ msgstr "In the meeting"
 
 #: apps/mobile/app/pair.tsx
 msgid "In the Rakazo desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
-msgstr "In the Rakazo desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
+msgstr "In the Anto desktop app, open Settings → Computers → Phone access to scan the QR code or paste a pairing link below."
 
 #: apps/mobile/app/(settings)/plugin.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
@@ -8320,7 +8320,7 @@ msgstr "In use"
 
 #: apps/mobile/app/(settings)/model-connection.tsx
 msgid "In your browser, sign in and paste this code when asked. Then return to Rakazo."
-msgstr "In your browser, sign in and paste this code when asked. Then return to Rakazo."
+msgstr "In your browser, sign in and paste this code when asked. Then return to Anto."
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Inactive"
@@ -10529,7 +10529,7 @@ msgstr "Not in {organizationName}. They'll only see this Client."
 
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not in Rakazo's catalog"
-msgstr "Not in Rakazo's catalog"
+msgstr "Not in Anto's catalog"
 
 #: apps/mobile/app/(settings)/integrations.tsx
 #: apps/web/src/pages/plugins/plugin-browse.tsx
@@ -10558,12 +10558,12 @@ msgstr "Not on an HTTPS site"
 
 #: apps/web/src/pages/plugins/source-form.tsx
 msgid "Not reviewed by Rakazo. Only add it if you trust this address."
-msgstr "Not reviewed by Rakazo. Only add it if you trust this address."
+msgstr "Not reviewed by Anto. Only add it if you trust this address."
 
 #: apps/mobile/app/(settings)/skills.tsx
 #: apps/web/src/components/integrations/skills-dialog.tsx
 msgid "Not reviewed by Rakazo. Review the source before adding."
-msgstr "Not reviewed by Rakazo. Review the source before adding."
+msgstr "Not reviewed by Anto. Review the source before adding."
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/vault.ts
@@ -10590,11 +10590,11 @@ msgstr "Not sent. Tap to retry"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 #: apps/web/src/pages/shell/bots/import-status.ts
 msgid "Not supported in Rakazo"
-msgstr "Not supported in Rakazo"
+msgstr "Not supported in Anto"
 
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Not used by Rakazo"
-msgstr "Not used by Rakazo"
+msgstr "Not used by Anto"
 
 #. js-lingui-explicit-id
 #: packages/i18n/src/plugin-catalog.ts
@@ -10791,7 +10791,7 @@ msgstr "Only enter a code {host} sent you."
 
 #: apps/mobile/app/pair.tsx
 msgid "Only for Rakazo running locally on your computer. If you use a server, enter its address on the previous screen instead."
-msgstr "Only for Rakazo running locally on your computer. If you use a server, enter its address on the previous screen instead."
+msgstr "Only for Anto running locally on your computer. If you use a server, enter its address on the previous screen instead."
 
 #: apps/mobile/components/routines/routine-email-trigger.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -10950,7 +10950,7 @@ msgstr "Open photo {0} of {1}"
 #: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open Rakazo"
-msgstr "Open Rakazo"
+msgstr "Open Anto"
 
 #: apps/web/src/components/models/SubscriptionSignInSteps.tsx
 msgid "Open settings"
@@ -11879,11 +11879,11 @@ msgstr "Quotes"
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Rakazo"
-msgstr "Rakazo"
+msgstr "Anto"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "Rakazo credits"
-msgstr "Rakazo credits"
+msgstr "Anto credits"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Rakazo is free to self-host. If you'd like to support it, subscribers can email support@rakazo.com for help."
@@ -11891,11 +11891,11 @@ msgstr "Rakazo is free to self-host. If you'd like to support it, subscribers ca
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
-msgstr "rakazo-shared and IDs starting with bot- are reserved for Rakazo."
+msgstr "rakazo-shared and IDs starting with bot- are reserved for Anto."
 
 #: apps/mobile/app/(settings)/account.tsx
 msgid "Rate Rakazo"
-msgstr "Rate Rakazo"
+msgstr "Rate Anto"
 
 #. placeholder {0}: number.format(rating)
 #: apps/mobile/components/thread/products-block.tsx
@@ -11975,7 +11975,7 @@ msgstr "Recall from banks"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall from this peer; save to Rakazo’s own peers."
-msgstr "Recall from this peer; save to Rakazo’s own peers."
+msgstr "Recall from this peer; save to Anto’s own peers."
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Recall only"
@@ -12800,7 +12800,7 @@ msgstr "Return to inbox"
 #: apps/web/src/pages/integrations/ConnectionCallback.tsx
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Return to Rakazo"
-msgstr "Return to Rakazo"
+msgstr "Return to Anto"
 
 #. placeholder {0}: bot.name
 #. placeholder {0}: row.name
@@ -13644,7 +13644,7 @@ msgstr "Set routines, stay in flow"
 
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Set up Rakazo"
-msgstr "Set up Rakazo"
+msgstr "Set up Anto"
 
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/components/calls/CallCard.tsx
@@ -14000,7 +14000,7 @@ msgstr "Sign in to {0} again"
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/pages/auth/Auth.tsx
 msgid "Sign in to Rakazo"
-msgstr "Sign in to Rakazo"
+msgstr "Sign in to Anto"
 
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Sign in to the desktop app on a computer to let your bots use it."
@@ -14040,7 +14040,7 @@ msgstr "Sign up"
 
 #: apps/mobile/app/sign-in.tsx
 msgid "Sign up for Rakazo"
-msgstr "Sign up for Rakazo"
+msgstr "Sign up for Anto"
 
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 msgid "Sign-in button label"
@@ -14439,7 +14439,7 @@ msgstr "Start the connection from your MCP client."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Start using Rakazo"
-msgstr "Start using Rakazo"
+msgstr "Start using Anto"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -14644,7 +14644,7 @@ msgstr "Support for $25 / month"
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Support Rakazo"
-msgstr "Support Rakazo"
+msgstr "Support Anto"
 
 #: apps/mobile/app/(settings)/model-settings.tsx
 #: apps/web/src/pages/model-settings/model-settings-panel.tsx
@@ -14798,11 +14798,11 @@ msgstr "Test connection"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
-msgstr "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
+msgstr "Thanks for being an early user. Running Anto in the cloud has real costs, so it's now paid. It's still free if you <0>self-host</0>."
 
 #: apps/mobile/app/paywall.tsx
 msgid "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host."
-msgstr "Thanks for being an early user. Running Rakazo in the cloud has real costs, so it's now paid. It's still free if you self-host."
+msgstr "Thanks for being an early user. Running Anto in the cloud has real costs, so it's now paid. It's still free if you self-host."
 
 #: apps/mobile/components/bots/bot-email.tsx
 #: apps/web/src/components/BotEmailAddressField.tsx
@@ -14811,7 +14811,7 @@ msgstr "That address isn't available"
 
 #: apps/mobile/app/pair.tsx
 msgid "That doesn’t look like a Rakazo pairing link."
-msgstr "That doesn’t look like a Rakazo pairing link."
+msgstr "That doesn’t look like a Anto pairing link."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That doesn’t look like a URL"
@@ -14819,7 +14819,7 @@ msgstr "That doesn’t look like a URL"
 
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "That isn't a bot export from Rakazo."
-msgstr "That isn't a bot export from Rakazo."
+msgstr "That isn't a bot export from Anto."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 msgid "That isn't a Grok Bot export. Choose the .zip or paste the Bot's whole reply."
@@ -14831,7 +14831,7 @@ msgstr "That isn't a Grok Bot export. Paste the Bot's whole reply."
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL did not look like a Rakazo server"
-msgstr "That URL did not look like a Rakazo server"
+msgstr "That URL did not look like a Anto server"
 
 #: apps/mobile/lib/api/endpoint.ts
 msgid "That URL is missing a host"
@@ -15012,7 +15012,7 @@ msgstr "The sign-in token expired or was revoked. Connect that model provider ag
 #: apps/mobile/app/meeting-transcript.tsx
 #: apps/web/src/pages/shell/meetings/meeting-transcript.tsx
 msgid "The transcript will be removed from Rakazo."
-msgstr "The transcript will be removed from Rakazo."
+msgstr "The transcript will be removed from Anto."
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
@@ -15206,7 +15206,7 @@ msgstr "This email already has an account. Sign in the way you did before, then 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
 msgid "This export is newer than Rakazo can read. Update Rakazo and try again."
-msgstr "This export is newer than Rakazo can read. Update Rakazo and try again."
+msgstr "This export is newer than Anto can read. Update Anto and try again."
 
 #: apps/mobile/lib/bots/grok-bot-import.ts
 #: apps/web/src/lib/bots/agent-import-errors.ts
@@ -15406,7 +15406,7 @@ msgstr "This server did not request browser authorization."
 
 #: apps/web/src/pages/routines/routine-editor/mcp-event-fields.tsx
 msgid "This server has no events Rakazo can watch"
-msgstr "This server has no events Rakazo can watch"
+msgstr "This server has no events Anto can watch"
 
 #: apps/web/src/pages/integrations/McpServersOverlay.tsx
 msgid "This server is already connected. Disconnect it first to authorize again."
@@ -15438,7 +15438,7 @@ msgstr "This Client keeps its own vault. Its bots save and use items there, not 
 #: apps/mobile/app/(settings)/model-connection.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 msgid "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
-msgstr "This subscription sign-in is not available in Rakazo yet. Use a deployment credential or choose another provider."
+msgstr "This subscription sign-in is not available in Anto yet. Use a deployment credential or choose another provider."
 
 #: apps/mobile/app/(settings)/bot-template.tsx
 msgid "This template is no longer available."
@@ -16003,7 +16003,7 @@ msgstr "Update progress"
 
 #: apps/web/src/lib/integrations/meeting-calendar-connect.ts
 msgid "Update Rakazo to connect your calendar from the desktop app."
-msgstr "Update Rakazo to connect your calendar from the desktop app."
+msgstr "Update Anto to connect your calendar from the desktop app."
 
 #: apps/mobile/lib/api/client-update.ts
 #: apps/web/src/lib/platform/client-update.ts
@@ -16201,7 +16201,7 @@ msgstr "Use Protected input for passwords."
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Use Rakazo credits"
-msgstr "Use Rakazo credits"
+msgstr "Use Anto credits"
 
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Use space default"
@@ -16541,7 +16541,7 @@ msgstr "Welcome back"
 #: apps/mobile/app/sign-in.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "Welcome to Rakazo"
-msgstr "Welcome to Rakazo"
+msgstr "Welcome to Anto"
 
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "What about its memories?"
@@ -16554,7 +16554,7 @@ msgstr "What can this client use?"
 #: apps/mobile/app/(settings)/signup-survey.tsx
 #: apps/web/src/components/account/SignupSurvey.tsx
 msgid "What do you most want Rakazo to help with?"
-msgstr "What do you most want Rakazo to help with?"
+msgstr "What do you most want Anto to help with?"
 
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "What do you want me on first?"
