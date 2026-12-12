@@ -430,8 +430,8 @@ test("Usage adds up every Space, and breaks it down by Space once there are two"
   const work = await rpc<{ id: string }>(page, "spaces/create", { name: "Work" });
 
   const settings = await openUserSettings(page, "usage");
-  const spaceFilter = settings.getByRole("combobox", { name: "Client" });
-  await expect(spaceFilter).toHaveText("All Clients");
+  const spaceFilter = settings.getByRole("combobox", { name: "Space" });
+  await expect(spaceFilter).toHaveText("All Spaces");
   await expect.poll(() => inputs.at(-1)).toEqual({ range: "30d" });
   await captureScreenshot(page, testInfo, "usage-all-spaces");
 

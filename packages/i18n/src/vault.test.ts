@@ -1,6 +1,5 @@
 import { i18n } from "@lingui/core";
 import { afterEach, expect, it } from "vitest";
-import { messages as en } from "../locales/en/messages.po";
 import {
   secretAnswerErrorText,
   vaultBotsLine,
@@ -16,9 +15,6 @@ const UNCHOSEN = "This bot can't use this item. Change it in the Vault, or dismi
 // A full vault's server text is short, because bots read it too; the card says what to remove.
 const FULL = "Credential limit reached";
 const FULL_TEXT = "Your Vault is full. Remove items you no longer need, then try again.";
-
-// The English catalog holds this deployment's wording, so load it rather than rely on another test.
-i18n.load("en", en);
 
 afterEach(() => {
   i18n.activate("en");
@@ -43,9 +39,9 @@ it("says what an older server dropped from a save, in one place for both apps", 
 });
 
 it.each([
-  [true, true, "This Client keeps its own vault, so its bots can't use account items."],
-  [true, false, "This Client keeps its own vault, so its bots can't use account items."],
-  [false, true, "This limits only this Client's bots. Your other Clients choose for their own."],
+  [true, true, "This Space keeps its own vault, so its bots can't use account items."],
+  [true, false, "This Space keeps its own vault, so its bots can't use account items."],
+  [false, true, "This limits only this Space's bots. Your other Spaces choose for their own."],
   [false, false, undefined],
 ])(
   "says under the bots, with its own vault %s and other Spaces %s: %s",
@@ -56,7 +52,7 @@ it.each([
 );
 
 // What an item's details say of its bots, the same on web (which names chosen bots) and mobile.
-const OWN_VAULT = "This Client keeps its own vault, so its bots can't use account items.";
+const OWN_VAULT = "This Space keeps its own vault, so its bots can't use account items.";
 const item = { blockable: true, unusedHere: false };
 const some = { allBots: false, botIds: ["bot-1", "bot-2"] };
 it.each([

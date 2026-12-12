@@ -405,7 +405,7 @@ describe("bot settings device voice menu", () => {
     for (const label of [
       "Read replies aloud",
       "Daily check-ins on unfinished work",
-      "Allow cross-client bot communication",
+      "Allow cross-space bot communication",
       "Manage other bots",
     ])
       expect(container.querySelector(`[aria-label="${label}"]`)).toBeNull();
@@ -433,7 +433,7 @@ describe("bot settings device voice menu", () => {
   it("loads and saves a turned-off cross-space communication switch", async () => {
     await render();
     const toggle = container.querySelector<HTMLButtonElement>(
-      '[aria-label="Allow cross-client bot communication"]',
+      '[aria-label="Allow cross-space bot communication"]',
     )!;
     expect(toggle.getAttribute("aria-checked")).toBe("false");
     await act(async () => toggle.click());
@@ -835,7 +835,7 @@ describe("bot settings device voice menu", () => {
       readAloud: "Read replies aloud",
       voice: "Device voice",
       dailyCheckIns: "Daily check-ins on unfinished work",
-      crossSpaceCommunication: "Allow cross-client bot communication",
+      crossSpaceCommunication: "Allow cross-space bot communication",
       fleetManagement: "Manage other bots",
     };
     const actual = [...container.querySelectorAll("span")].flatMap((span) =>
