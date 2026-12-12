@@ -37,7 +37,7 @@ test("an owner invites someone by link and both see the space's members", async 
   await expect(ownerSettings).toHaveAttribute("data-settings-section", "space");
   await expect(ownerSettings.getByRole("heading", { name: "Home", exact: true })).toBeVisible();
   await expect(ownerSettings.getByText("Owner", { exact: true })).toBeVisible();
-  await expect(ownerSettings.getByRole("button", { name: "Leave space" })).toHaveCount(0);
+  await expect(ownerSettings.getByRole("button", { name: "Leave client" })).toHaveCount(0);
 
   await ownerSettings.getByRole("button", { name: "Invite" }).click();
   await ownerPage.getByRole("menuitem", { name: "Copy invite link" }).click();
@@ -96,7 +96,7 @@ test("an owner invites someone by link and both see the space's members", async 
     inviteeSettings.getByRole("listitem").filter({ hasText: "Bob Invitee" }),
   ).toContainText("External");
   await expect(inviteeSettings.getByRole("button", { name: "Invite" })).toHaveCount(0);
-  await expect(inviteeSettings.getByRole("button", { name: "Leave space" })).toBeVisible();
+  await expect(inviteeSettings.getByRole("button", { name: "Leave client" })).toBeVisible();
   await captureScreenshot(inviteePage, testInfo, "space-members-member");
 
   // Both people talk to one bot in the shared space; each sees who wrote what.

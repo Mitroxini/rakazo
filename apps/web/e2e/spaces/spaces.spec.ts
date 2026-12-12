@@ -16,7 +16,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
 
   const sidebar = page.locator("aside").first();
   await openNewSpace(page);
-  const dialog = page.getByRole("dialog", { name: "New space" });
+  const dialog = page.getByRole("dialog", { name: "New client" });
   const name = dialog.getByLabel("Name");
   await name.fill("Typo space");
   const windowKeys = await page.evaluateHandle(() => {
@@ -29,7 +29,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
     await name.dispatchEvent("keydown", { key: "Enter", ...composition });
     await name.dispatchEvent("keydown", { key: "Escape", ...composition });
     expect(await windowKeys.evaluate((keys) => keys.includes("Escape"))).toBe(false);
-    await expect(dialog.getByRole("button", { name: "Create space", exact: true })).toBeEnabled();
+    await expect(dialog.getByRole("button", { name: "Create client", exact: true })).toBeEnabled();
   }
   await name.press("Enter");
 
@@ -113,7 +113,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   await expect(settings).toHaveAttribute("data-settings-section", "space");
 
   // An occupied space is deleted with its bots after one confirmation naming them.
-  await settings.getByRole("button", { name: "Delete space" }).click();
+  await settings.getByRole("button", { name: "Delete client" }).click();
   const deleteSpaceDialog = page.getByRole("alertdialog", {
     name: "Delete Temporary and its 1 bot?",
   });
@@ -135,7 +135,7 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   // With one Space left, Spaces still names it, and its members are on its own page.
   await page.goto("/app?settings=spaces");
   const single = page.getByTestId("user-settings");
-  await expect(single.getByRole("button", { name: "New private space" })).toBeVisible();
+  await expect(single.getByRole("button", { name: "New private client" })).toBeVisible();
   await expect(single.getByTestId("space-members-settings")).toHaveCount(0);
   await captureScreenshot(page, testInfo, "settings-spaces-single");
   await single.getByRole("button", { name: /^Manage / }).click();
@@ -157,9 +157,9 @@ test("deleting the last bot in a space stays in the app after first use", {
 
   const sidebar = page.locator("aside").first();
   await openNewSpace(page);
-  const dialog = page.getByRole("dialog", { name: "New space" });
+  const dialog = page.getByRole("dialog", { name: "New client" });
   await dialog.getByLabel("Name").fill("Side");
-  await dialog.getByRole("button", { name: "Create space", exact: true }).click();
+  await dialog.getByRole("button", { name: "Create client", exact: true }).click();
   await page.waitForURL(/\/app/);
   await expect(sidebar.getByText("Side", { exact: true })).toBeVisible();
 
@@ -196,7 +196,7 @@ test("deleting the last bot in a space stays in the app after first use", {
   ).toBeVisible();
 
   await sidebar.getByRole("button", { name: "Settings for Side" }).press("Enter");
-  await page.getByTestId("space-settings").getByRole("button", { name: "Delete space" }).click();
+  await page.getByTestId("space-settings").getByRole("button", { name: "Delete client" }).click();
   await page
     .getByRole("alertdialog", { name: "Delete Side?" })
     .getByRole("button", { name: "Delete", exact: true })
