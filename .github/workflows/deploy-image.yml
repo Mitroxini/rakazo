@@ -95,6 +95,45 @@ jobs:
             echo "Digest: \`${DIGEST}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
+  deploy:
+    name: Deploy to the droplet
+    # Runs once the app image is published. Off until the DEPLOY_* secrets are set.
+    needs: app
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: deploy-droplet
+      cancel-in-progress: false
+    steps:
+      - name: Run deploy.sh over SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_SSH_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
+            echo "::notice::DEPLOY_* secrets are not set; skipping deploy."
+            exit 0
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Accept the host key line with or without the leading host.
+          case "$DEPLOY_KNOWN_HOSTS" in
+            "$DEPLOY_HOST "*) printf '%s\n' "$DEPLOY_KNOWN_HOSTS" ;;
+            *) printf '%s %s\n' "$DEPLOY_HOST" "$DEPLOY_KNOWN_HOSTS" ;;
+          esac > ~/.ssh/known_hosts
+          # The droplet's authorized_keys pins this key to /opt/rakazo/deploy.sh, so no command is sent.
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes "root@${DEPLOY_HOST}"
+
+      - name: Check the site answers
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ]; then exit 0; fi
+          # The droplet serves a self-signed certificate on its IP address.
+          curl --retry 10 --retry-delay 6 --retry-all-errors -fsSk -o /dev/null -w "%{http_code}\n" "https://${DEPLOY_HOST}/"
+
   computer:
     name: Build and push computer (linux/amd64)
     if: github.event_name == 'workflow_dispatch' && inputs.build_computer
