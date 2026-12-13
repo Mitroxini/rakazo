@@ -10,6 +10,7 @@ import type { RpcClient } from "../../lib/query/rpc";
 import type { SettingsSpace } from "../shell/create-delete-dialogs";
 import { DeleteSpaceDialog } from "../shell/create-delete-dialogs";
 import { ExportBotsDialog } from "./ExportBotsDialog";
+import { SpaceExternalIdRow } from "./SpaceExternalIdRow";
 import { SpacePolicySettings } from "./SpacePolicySettings";
 import { SpaceSettingOverrides } from "./SpaceSettingOverrides";
 
@@ -106,6 +107,7 @@ export function SpaceSettingsPanel({
               />
             }
           />
+          <SpaceExternalIdRow space={space} />
         </SettingsGroup>
       ) : null}
       <SpaceMembersSettings space={space} onLeft={onLeft} />

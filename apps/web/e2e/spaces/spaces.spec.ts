@@ -19,6 +19,8 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   const dialog = page.getByRole("dialog", { name: "New space" });
   const name = dialog.getByLabel("Name");
   await name.fill("Typo space");
+  await dialog.getByLabel("ID (optional)").fill("C-1042");
+  await captureScreenshot(page, testInfo, "new-space-with-id");
   const windowKeys = await page.evaluateHandle(() => {
     const keys: string[] = [];
     window.addEventListener("keydown", (event) => keys.push(event.key));
@@ -73,6 +75,9 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   await expect(settings).toHaveAttribute("data-settings-section", "space");
   const spaceName = settings.getByTestId("space-settings").getByLabel("Name");
   await expect(spaceName).toHaveValue("Typo space");
+  await expect(
+    settings.getByTestId("space-settings").getByLabel("ID", { exact: true }),
+  ).toHaveValue("C-1042");
   await spaceName.fill("Temporary");
   await captureScreenshot(page, testInfo, "space-settings-rename");
   await spaceName.press("Enter");
@@ -95,6 +100,12 @@ test("a new space starts empty, is renamed in its settings, and is deleted with 
   await expect(settings).toHaveAttribute("data-settings-section", "spaces");
   await expect(settings.getByTestId("settings-nav-spaces")).toHaveAttribute("aria-current", "page");
   await captureScreenshot(page, testInfo, "settings-spaces");
+  // The list's search finds a Space by its ID as well as its name.
+  await settings.getByLabel("Search spaces").fill("c-1042");
+  await expect(settings.getByRole("button", { name: /^Manage / })).toHaveCount(1);
+  await expect(settings.getByRole("button", { name: "Manage Temporary" })).toBeVisible();
+  await captureScreenshot(page, testInfo, "settings-spaces-search-by-id");
+  await settings.getByLabel("Search spaces").fill("");
 
   // Memory has each Space's shared memory first, then the account's optional memory provider.
   await settings.getByTestId("settings-nav-memory").click();

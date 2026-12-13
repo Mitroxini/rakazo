@@ -11,6 +11,7 @@ import { assertLeaseHeld } from "../database/leases.js";
 import { IsolationError } from "../database/scope.js";
 import { withTransactionRetry } from "../database/transaction-retry.js";
 import { pageImageStorageKeys } from "../pages/page-images.js";
+import { assignSpaceExternalId, normalizeSpaceExternalId } from "./space-external-id.js";
 
 /** Per member, per organization: one person cannot fan out unbounded boundaries. */
 export class SpacePausedError extends ClientError {
@@ -170,9 +171,11 @@ export async function createSpaceForMember(
     currentSpaceId: string;
     userId: string;
     name: string;
+    externalId?: string | null;
   },
-): Promise<{ id: string; name: string }> {
+): Promise<{ id: string; name: string; externalId: string | null }> {
   const name = normalizeSpaceName(input.name);
+  const externalId = normalizeSpaceExternalId(input.externalId);
   const spaceId = randomUUID();
   const spaceMembershipId = randomUUID();
   const createdAt = new Date();
@@ -206,6 +209,7 @@ export async function createSpaceForMember(
           name,
           createdAt,
         });
+        if (externalId) await assignSpaceExternalId(tx, { organizationId, spaceId, externalId });
         await createSpaceDefaults(tx, {
           spaceId,
           userId: input.userId,
@@ -216,7 +220,7 @@ export async function createSpaceForMember(
     ),
   );
 
-  return { id: spaceId, name };
+  return { id: spaceId, name, externalId };
 }
 
 /**

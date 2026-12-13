@@ -27,6 +27,7 @@ import {
   SPACE_DELETION_CLAIM_TIMEOUT_MS,
   SpaceNotFoundError,
   saveSpacePolicy,
+  setSpaceExternalIdForMember,
   setSpaceSettingOverride,
   spaceSettingOverrides,
 } from "@rakazo/db";
@@ -117,6 +118,7 @@ export function spacesRoutes(ctx: RouterContext) {
             currentSpaceId: context.actor.spaceId,
             userId: context.actor.userId,
             name: input.name,
+            externalId: input.externalId,
           });
           await recordAuditEvent({
             action: "space.created",
@@ -127,6 +129,7 @@ export function spacesRoutes(ctx: RouterContext) {
           return {
             id: space.id,
             name: space.name,
+            ...(space.externalId ? { externalId: space.externalId } : {}),
             isDefault: false,
             hasContent: false,
             canRename: true,
@@ -156,6 +159,16 @@ export function spacesRoutes(ctx: RouterContext) {
           });
           return renamed;
         }),
+      ),
+      // Owner only, checked inside like renaming.
+      setExternalId: authed.spaces.setExternalId.handler(({ context, input }) =>
+        asMemberOf(deps.prisma, context.actor, input.spaceId, () =>
+          setSpaceExternalIdForMember(deps.prisma, {
+            userId: context.actor.userId,
+            spaceId: input.spaceId,
+            externalId: input.externalId,
+          }),
+        ),
       ),
       // Acts on the Space being deleted, not the current one, so its teardown sees
       // that Space's rows. Ownership is checked inside.
@@ -489,6 +502,7 @@ async function memberSpaceNavigation(
       space: {
         select: {
           name: true,
+          externalId: true,
           isDefault: true,
           deletingAt: true,
           pausedAt: true,
@@ -589,6 +603,7 @@ async function memberSpaceNavigation(
       return {
         id: membership.spaceId,
         name: membership.space.name,
+        ...(membership.space.externalId ? { externalId: membership.space.externalId } : {}),
         // Another person's default Space is not this member's default.
         isDefault: membership.space.isDefault && owner,
         hasContent: spacesWithContent.has(membership.spaceId),

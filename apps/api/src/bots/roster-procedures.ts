@@ -57,6 +57,7 @@ export const ROSTER_PROCEDURES: Record<string, RosterScope> = {
   "threads.snooze": actorOnly,
   "spaces.create": actorOnly,
   "spaces.rename": namedSpace,
+  "spaces.setExternalId": namedSpace,
   "spaces.remove": namedSpace,
   "spaces.members.leave": namedSpace,
   "spaces.members.add": (actor, input) => ({

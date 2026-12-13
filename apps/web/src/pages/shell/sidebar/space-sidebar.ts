@@ -12,6 +12,7 @@ type SidebarChat = {
 type SidebarSpace<TBot extends SidebarChat, TGroup extends SidebarChat> = {
   id: string;
   name: string;
+  externalId?: string;
   canRename?: boolean;
   canDelete?: boolean;
   shared?: boolean;
@@ -45,8 +46,11 @@ export function sidebarGroupsForSpaces<TBot extends SidebarChat, TGroup extends 
       ? `${chat.name} ${chat.preview ?? ""}`.toLowerCase().includes(needle)
       : !chatSnoozed(chat, now);
   const groups = spaces.flatMap((space) => {
-    const visibleBots = space.bots.filter(listed);
-    const visibleGroups = space.groups.filter(listed);
+    // Searching a Space's name or ID lists all of its chats.
+    const spaceFound =
+      needle !== "" && `${space.name} ${space.externalId ?? ""}`.toLowerCase().includes(needle);
+    const visibleBots = spaceFound ? space.bots : space.bots.filter(listed);
+    const visibleGroups = spaceFound ? space.groups : space.groups.filter(listed);
     const grouped = groupBotsForSidebar(
       [
         ...visibleBots.map((chat) => ({ kind: "bot" as const, chat })),

@@ -83,7 +83,7 @@ it.each([
     create: (save: Save) => (
       <NewSpaceDialog
         onCancel={noop}
-        onCreate={save}
+        onCreate={({ name }) => save(name)}
         loadItems={noItems}
         chooseItems={noChoice}
         onDone={noop}

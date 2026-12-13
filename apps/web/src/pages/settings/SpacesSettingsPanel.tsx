@@ -11,14 +11,14 @@ export function SpacesSettingsPanel({
   onOpenSpace,
   onNewSpace,
 }: {
-  spaces: { id: string; name: string }[];
+  spaces: { id: string; name: string; externalId?: string }[];
   onOpenSpace: (spaceId: string) => void;
   onNewSpace?: () => void;
 }) {
   const { t } = useLingui();
   // Always show search so a long client roster is filterable from the first visit.
   const { query, setQuery, visible } = useListSearch(spaces, {
-    text: (space) => space.name,
+    text: (space) => [space.name, space.externalId],
     threshold: 0,
   });
   const noMatches = query.trim().length > 0 && visible.length === 0;
@@ -62,6 +62,11 @@ export function SpacesSettingsPanel({
                 onClick={() => onOpenSpace(option.id)}
               >
                 <span className="min-w-0 break-words text-body text-foreground">{option.name}</span>
+                {option.externalId ? (
+                  <span className="ms-auto shrink-0 text-body-sm text-muted-foreground">
+                    {option.externalId}
+                  </span>
+                ) : null}
                 <ChevronRight
                   aria-hidden="true"
                   className="size-4 shrink-0 text-muted-foreground rtl:rotate-180"

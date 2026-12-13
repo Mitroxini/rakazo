@@ -22,16 +22,24 @@ import { SpacePolicySchema, SpacePolicyViewSchema } from "./space-policy.js";
 
 const spaceName = z.string().trim().min(1).max(60);
 const organizationName = spaceName;
+/** Blank clears it. Mirrors `SPACE_EXTERNAL_ID_MAX_LENGTH` in the database package. */
+const spaceExternalId = z.string().trim().max(40);
 
 export const spacesRpc = {
   spaces: {
     list: oc
       .input(z.object({ avatarFiles: z.boolean().optional() }).optional())
       .output(SpaceNavigationSchema),
-    create: oc.input(z.object({ name: spaceName })).output(SpaceSchema),
+    create: oc
+      .input(z.object({ name: spaceName, externalId: spaceExternalId.optional() }))
+      .output(SpaceSchema),
     rename: oc
       .input(z.object({ spaceId: Id, name: spaceName }))
       .output(z.object({ id: Id, name: z.string() })),
+    /** Owner only. Unique among the organization's Spaces, ignoring case. */
+    setExternalId: oc
+      .input(z.object({ spaceId: Id, externalId: spaceExternalId }))
+      .output(z.object({ id: Id, externalId: z.string().nullable() })),
     remove: oc
       .input(z.object({ spaceId: Id }))
       .output(z.object({ ok: z.literal(true), activeSpaceId: Id })),

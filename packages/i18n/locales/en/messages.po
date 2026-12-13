@@ -3496,6 +3496,7 @@ msgstr "Clean up"
 #: apps/mobile/app/search.tsx
 #: apps/mobile/lib/bots/bot-lifecycle.ts
 #: apps/web/src/components/messages/SecretAskCard.tsx
+#: apps/web/src/pages/settings/SpacesSettingsPanel.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Clear"
 msgstr "Clear"
@@ -5474,6 +5475,10 @@ msgstr "Could not save computer settings"
 #: apps/web/src/pages/space/GroupPanel.tsx
 msgid "Could not save group"
 msgstr "Could not save group"
+
+#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
+msgid "Could not save ID"
+msgstr "Could not save ID"
 
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
@@ -8237,6 +8242,15 @@ msgstr "I’m done"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Icon set"
 msgstr "Icon set"
+
+#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
+msgid "ID"
+msgstr "ID"
+
+#: apps/mobile/app/new-space.tsx
+#: apps/web/src/pages/shell/create-delete-dialogs.tsx
+msgid "ID (optional)"
+msgstr "ID (optional)"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
