@@ -53,6 +53,18 @@ describe("sidebarGroupsForSpaces", () => {
     ]);
   });
 
+  it("lists every chat of a Space whose name or ID matches the search", () => {
+    const spaces = [
+      { ...space("space-1", "Acme LLC"), externalId: "C-1042" },
+      space("space-2", "Other"),
+    ];
+    for (const query of ["c-1042", "acme"]) {
+      const groups = sidebarGroupsForSpaces(spaces, query);
+      expect(groups.map((group) => group.spaceId)).toEqual(["space-1"]);
+      expect(groups[0]?.bots.map((bot) => bot.id)).toEqual(["space-1-bot"]);
+    }
+  });
+
   it("keeps an empty space with saved sections openable", () => {
     const empty = {
       ...space("space-2", "Support", { canRename: true, bots: [] }),

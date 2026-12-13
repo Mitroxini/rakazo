@@ -277,7 +277,7 @@ export function ShellDialogs({
       {newSpaceOpen ? (
         <NewSpaceDialog
           onCancel={() => setNewSpaceOpen(false)}
-          onCreate={async (name, client) => (await client.spaces.create({ name })).id}
+          onCreate={async (input, client) => (await client.spaces.create(input)).id}
           loadItems={() => rpc.availability.items()}
           chooseItems={async (spaceId, items, client) => {
             await client.availability.chooseForSpace({

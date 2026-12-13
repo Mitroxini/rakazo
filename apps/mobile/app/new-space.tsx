@@ -21,12 +21,19 @@ export default function NewSpace() {
   const router = useRouter();
   const navigation = useNavigation();
   const [name, setName] = useState("");
+  const [externalId, setExternalId] = useState("");
   const creationError = (failure: Error) => errorText(failure, t`Could not create space`);
   const creation = useSave({
     // A new Space belongs to the account, so opening it does not end the save that made it.
     target: ACCOUNT_SETTINGS,
-    save: async (ask: { name: string; askedIn: ReturnType<typeof searchInboxSession> }, send) => {
-      const space = await send("spaces/create", { name: ask.name });
+    save: async (
+      ask: { name: string; externalId?: string; askedIn: ReturnType<typeof searchInboxSession> },
+      send,
+    ) => {
+      const space = await send("spaces/create", {
+        name: ask.name,
+        ...(ask.externalId ? { externalId: ask.externalId } : {}),
+      });
       if (navigation.isFocused() && isSearchInboxSession(ask.askedIn)) hapticSuccess();
       void refreshOrganizations();
       // The Space exists by now, so it is opened even when this sheet has been closed meanwhile.
@@ -44,7 +51,12 @@ export default function NewSpace() {
 
   function create() {
     const trimmed = name.trim();
-    if (trimmed) creation.run({ name: trimmed, askedIn: searchInboxSession() });
+    if (trimmed)
+      creation.run({
+        name: trimmed,
+        externalId: externalId.trim() || undefined,
+        askedIn: searchInboxSession(),
+      });
   }
 
   return (
@@ -65,6 +77,28 @@ export default function NewSpace() {
           onChangeText={setName}
           onSubmitEditing={create}
           placeholder={t`Customer support`}
+          placeholderTextColor={tokens.mutedForeground}
+          returnKeyType="done"
+          style={{
+            marginTop: 8,
+            backgroundColor: native.fill,
+            borderRadius: 11,
+            padding: 14,
+            color: tokens.foreground,
+            fontSize: 16,
+          }}
+        />
+        <Text style={{ color: tokens.mutedForeground, fontSize: 14, marginTop: 20 }}>
+          {t`ID (optional)`}
+        </Text>
+        <TextInput
+          accessibilityLabel={t`ID (optional)`}
+          value={externalId}
+          maxLength={40}
+          onChangeText={setExternalId}
+          onSubmitEditing={create}
+          autoCapitalize="none"
+          autoCorrect={false}
           placeholderTextColor={tokens.mutedForeground}
           returnKeyType="done"
           style={{

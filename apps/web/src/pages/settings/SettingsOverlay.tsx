@@ -90,7 +90,7 @@ export function SettingsOverlay({
 }: {
   /** The space the Space page edits; it need not be the selected space. */
   space?: SettingsSpace | null;
-  spaces?: { id: string; name: string }[];
+  spaces?: { id: string; name: string; externalId?: string }[];
   onOpenSpace?: (spaceId: string) => void;
   onNewSpace?: () => void;
   onRenameSpace?: (spaceId: string, name: string, client: RpcClient) => Promise<void>;

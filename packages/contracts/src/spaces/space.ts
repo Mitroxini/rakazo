@@ -50,6 +50,8 @@ export type SpaceGroup = z.infer<typeof SpaceGroupSchema>;
 export const SpaceSchema = z.object({
   id: Id,
   name: z.string(),
+  /** The organization's own reference for it, such as a client code. Absent when none is set. */
+  externalId: z.string().optional(),
   isDefault: z.boolean(),
   /** True when the space has any bot or group, including archived. */
   hasContent: z.boolean(),

@@ -24,6 +24,7 @@ import {
 } from "@rakazo/ui-web";
 import { useQuery } from "@tanstack/react-query";
 import { Lock } from "lucide-react";
+import type { KeyboardEvent } from "react";
 import { useEffect, useId, useState } from "react";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { useSave, useSpaceQueries } from "../../lib/query/query";
@@ -47,7 +48,7 @@ export function NewSpaceDialog({
   onDone,
 }: {
   onCancel: () => void;
-  onCreate: (name: string, client: RpcClient) => Promise<string>;
+  onCreate: (input: { name: string; externalId?: string }, client: RpcClient) => Promise<string>;
   /** The user's own skills, servers, plugins and tool sources, across their spaces. */
   loadItems: () => Promise<AccountItem[]>;
   chooseItems: (spaceId: string, items: AccountItem[], client: RpcClient) => Promise<void>;
@@ -55,7 +56,9 @@ export function NewSpaceDialog({
 }) {
   const { t } = useLingui();
   const nameId = useId();
+  const externalIdId = useId();
   const [name, setName] = useState("");
+  const [externalId, setExternalId] = useState("");
   const [created, setCreated] = useState<{ id: string; items: AccountItem[] } | null>(null);
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const key = (item: AccountItem) => `${item.kind}:${item.id}`;
@@ -66,8 +69,8 @@ export function NewSpaceDialog({
   ];
   // Both steps end by leaving the name step, so a success keeps it held.
   const creation = useSave({
-    save: async (trimmed: string, client) => {
-      const spaceId = await onCreate(trimmed, client);
+    save: async (input: { name: string; externalId?: string }, client) => {
+      const spaceId = await onCreate(input, client);
       return { spaceId, items: await loadItems().catch(() => []) };
     },
     onSaved: ({ spaceId, items }) => {
@@ -92,7 +95,16 @@ export function NewSpaceDialog({
   const create = () => {
     const trimmed = name.trim();
     if (!trimmed || saving) return;
-    creation.run(trimmed);
+    const trimmedId = externalId.trim();
+    creation.run({ name: trimmed, ...(trimmedId ? { externalId: trimmedId } : {}) });
+  };
+
+  const createOnEnter = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || event.keyCode === 229) {
+      if (event.key === "Escape") event.stopPropagation();
+      return;
+    }
+    if (event.key === "Enter") create();
   };
 
   const finish = () => {
@@ -185,14 +197,20 @@ export function NewSpaceDialog({
             maxLength={60}
             value={name}
             onChange={(event) => setName(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.nativeEvent.isComposing || event.keyCode === 229) {
-                if (event.key === "Escape") event.stopPropagation();
-                return;
-              }
-              if (event.key === "Enter") create();
-            }}
+            onKeyDown={createOnEnter}
             placeholder={t`Customer support`}
+          />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor={externalIdId} className="font-normal text-foreground/75">
+            <Trans>ID (optional)</Trans>
+          </FieldLabel>
+          <Input
+            id={externalIdId}
+            maxLength={40}
+            value={externalId}
+            onChange={(event) => setExternalId(event.target.value)}
+            onKeyDown={createOnEnter}
           />
         </Field>
         {error ? (
@@ -518,6 +536,7 @@ export function DeleteBotDialog({
 export type SettingsSpace = {
   id: string;
   name: string;
+  externalId?: string;
   canRename?: boolean;
   canDelete?: boolean;
   /** Every bot deleting the space removes, from the server. */
