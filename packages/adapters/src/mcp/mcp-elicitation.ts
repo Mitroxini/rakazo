@@ -23,7 +23,6 @@ import {
 } from "@rakazo/contracts";
 import { isRecord } from "@rakazo/core";
 import { bestEffort, getLogger } from "@rakazo/logging";
-import { MCP_APP_CLIENT_CAPABILITIES } from "./mcp-app.js";
 import { mcpRequestDecoration } from "./mcp-request-protocol.js";
 
 /** Form mode only: a server never sends this client to a URL. */
@@ -432,13 +431,16 @@ export async function callMcpToolAsking(
   args: Record<string, unknown>,
   options: { signal?: AbortSignal; idleMs: number; totalMs: number; asker?: McpCallAsker },
 ) {
-  const timedOut = new AbortController();
+  // The SDK leaves its abort listener attached after a response. Node keeps composite
+  // signals with listeners alive, so give the SDK a plain signal and unlink it on return.
+  const controller = new AbortController();
+  const { signal } = controller;
+  const cancel = () => controller.abort(options.signal?.reason);
+  if (options.signal?.aborted) cancel();
+  else options.signal?.addEventListener("abort", cancel, { once: true });
   const clock = new McpCallClock(options.idleMs, options.totalMs, (limit) =>
-    timedOut.abort(mcpCallTimeoutError(limit)),
+    controller.abort(mcpCallTimeoutError(limit)),
   );
-  const signal = options.signal
-    ? AbortSignal.any([options.signal, timedOut.signal])
-    : timedOut.signal;
   // Ends however the call does (a result, an error, a timeout), closing any question it left open.
   const ended = new AbortController();
   const owner = options.asker?.owner ?? "";
@@ -491,6 +493,7 @@ export async function callMcpToolAsking(
       }
     });
   } finally {
+    options.signal?.removeEventListener("abort", cancel);
     clock.end();
     ended.abort();
     untrack();
@@ -518,9 +521,13 @@ async function answerInputRequests(
   return answers;
 }
 
-/** What this client tells every server it can do: show apps, and when asked for, take questions. */
+/**
+ * What this client tells MCP servers it can do. MCP Apps (`io.modelcontextprotocol/ui`) are not
+ * advertised because the app host intentionally refuses `tools/call`; advertising it causes
+ * servers to defer write tools to interactive forms that cannot be submitted here.
+ */
 export function mcpClientCapabilities(elicitation: boolean): ClientCapabilities {
-  return { ...MCP_APP_CLIENT_CAPABILITIES, ...(elicitation ? MCP_ELICITATION_CAPABILITIES : {}) };
+  return elicitation ? { ...MCP_ELICITATION_CAPABILITIES } : {};
 }
 
 /** Aborts once every one of `signals` has; never, when there are none. `stop` drops its
