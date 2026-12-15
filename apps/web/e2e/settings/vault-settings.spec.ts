@@ -150,45 +150,11 @@ test("saves a contact, a card billed to it, and a login from Settings, showing n
   await expect(detail.getByTestId("vault-item-access-detail")).toHaveText("BotsBlock");
   await captureScreenshot(page, testInfo, "vault-item-access-detail");
 
-  // A key every bot but one may use.
-  await rpc(page, "bots/create", {
-    name: "Researcher",
-    title: "",
-    description: "",
-    instructions: "",
-    notifyOnFinish: false,
-  });
+  // Every Space keeps its own vault, so the account vault says its items reach no bot.
   await page.getByTestId("settings-back").click();
-  await startNew("api_key");
-  await editor.getByLabel("Site", { exact: true }).fill("https://scoped.example.test");
-  await editor.getByLabel("Value", { exact: true }).fill(`fake-scoped-key-${stamp}`);
-  await editor.getByTestId("agent-access").getByRole("button").click();
-  await page.getByRole("menuitemcheckbox", { name: "Researcher" }).click();
-  await page.keyboard.press("Escape");
-  await captureScreenshot(page, testInfo, "vault-item-chosen-bots");
-  await editor.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(editor).toHaveCount(0);
-  await vault.getByText("scoped.example.test", { exact: true }).click();
-  const chosen = detail.getByTestId("vault-item-access-detail");
-  await expect(chosen).toHaveText(/^Bots./);
-  await expect(chosen).not.toContainText("Researcher");
-
-  // A key no bot may use yet: every bot let go of.
-  await page.getByTestId("settings-back").click();
-  await startNew("api_key");
-  await editor.getByLabel("Site", { exact: true }).fill("https://none.example.test");
-  await editor.getByLabel("Value", { exact: true }).fill(`fake-none-key-${stamp}`);
-  await editor.getByTestId("agent-access").getByRole("button").click();
-  await page.getByRole("menuitemcheckbox", { name: "All bots" }).click();
-  await page.keyboard.press("Escape");
-  await editor.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(editor).toHaveCount(0);
-  await vault.getByText("none.example.test", { exact: true }).click();
-  await expect(detail.getByTestId("vault-item-access-detail")).toHaveText("BotsNo bots");
-  await captureScreenshot(page, testInfo, "vault-item-no-bots");
+  await expect(vault.getByTestId("vault-own-space-note")).toBeVisible();
 
   // A login the user is asked about before each sign-in.
-  await page.getByTestId("settings-back").click();
   await startNew("login");
   await editor.getByLabel("Site", { exact: true }).fill("https://ask.example.test");
   const loginValues = editor.getByTestId("login-field").locator('input:not([aria-label="Label"])');
@@ -284,7 +250,7 @@ test("saves a contact, a card billed to it, and a login from Settings, showing n
   ).toBeVisible();
   await captureScreenshot(page, testInfo, "vault-old-server-key");
 
-  // A server from before chosen bots and Ask first saves the item and drops them.
+  // A server from before Ask first saves the item and drops it.
   await page.unroute("**/rpc/vault/put");
   await page.route("**/rpc/vault/put", async (route) => {
     const sent = route.request().postDataJSON() as { json: { policy?: string } };
@@ -296,18 +262,6 @@ test("saves a contact, a card billed to it, and a login from Settings, showing n
     await route.fulfill({ response, json: body });
   });
   await page.getByTestId("settings-back").click();
-  await startNew("api_key");
-  await editor.getByLabel("Site", { exact: true }).fill("https://old-scope.example.test");
-  await editor.getByLabel("Value", { exact: true }).fill(`fake-old-scope-key-${stamp}`);
-  await editor.getByTestId("agent-access").getByRole("button").click();
-  await page.getByRole("menuitemcheckbox", { name: "Researcher" }).click();
-  await page.keyboard.press("Escape");
-  await editor.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(
-    detail.getByText("Saved, but this server can't limit an item to chosen bots."),
-  ).toBeVisible();
-  await captureScreenshot(page, testInfo, "vault-old-server-chosen-bots");
-  await page.getByTestId("settings-back").click();
   await startNew("login");
   await editor.getByLabel("Site", { exact: true }).fill("https://old-ask.example.test");
   await loginValues.nth(0).fill("alex");
@@ -317,38 +271,6 @@ test("saves a contact, a card billed to it, and a login from Settings, showing n
   await expect(detail.getByText("Saved, but this server can't ask you first.")).toBeVisible();
   await captureScreenshot(page, testInfo, "vault-old-server-ask-first");
   await page.unroute("**/rpc/vault/put");
-
-  // With a second Space, an account item's bots come from both, each named with its Space. The
-  // new Space never limited the item, so its bot starts chosen.
-  const work = await rpc<{ id: string }>(page, "spaces/create", { name: "Work" });
-  const analyst = await page.request.post("/rpc/bots/create", {
-    headers: { "x-rakazo-space-id": work.id },
-    data: {
-      json: {
-        name: "Analyst",
-        title: "",
-        description: "",
-        instructions: "",
-        notifyOnFinish: false,
-      },
-    },
-  });
-  expect(analyst.ok()).toBe(true);
-  await page.reload();
-  const again = (await openUserSettings(page, "vault")).getByTestId("vault");
-  await again.getByText("scoped.example.test", { exact: true }).click();
-  await page.getByTestId("vault-item-edit").click();
-  await editor.getByTestId("agent-access").getByRole("button").click();
-  const workBot = page.getByRole("menuitemcheckbox", { name: /Analyst/ });
-  await expect(workBot).toContainText("Work");
-  await expect(workBot).toHaveAttribute("aria-checked", "true");
-  await captureScreenshot(page, testInfo, "vault-item-every-space-bots");
-  await workBot.click();
-  await page.keyboard.press("Escape");
-  await editor.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(editor).toHaveCount(0);
-  await expect(detail.getByTestId("vault-item-access-detail")).toHaveText(/^Bots./);
-  await expect(detail.getByTestId("vault-item-access-detail")).not.toContainText("Analyst");
 });
 
 test("imports logins from a CSV export after a review", async ({ page }, testInfo) => {
