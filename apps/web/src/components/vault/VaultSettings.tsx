@@ -83,6 +83,11 @@ export function VaultSettings({
     input: { scope, ...(everySpace ? { everySpace } : {}) },
   });
   const listQuery = useQuery({ ...list, refetchOnMount: "always" });
+  const overrides = useQuery({
+    ...queries.spaceSettings.overrides.queryOptions(),
+    enabled: everySpace,
+  });
+  const ownSpaceVault = everySpace && Boolean(overrides.data?.includes("credentials"));
   const items = listQuery.data;
   const { one, many } = useVaultKindLabels();
   const subtitle = useVaultSubtitle();
@@ -372,8 +377,7 @@ export function VaultSettings({
 
   return (
     <section data-testid="vault" className="space-y-3">
-      {/* Every Space keeps its own vault, so bots never use these account items. */}
-      {everySpace ? (
+      {ownSpaceVault ? (
         <p data-testid="vault-own-space-note" className="text-body-sm text-muted-foreground">
           {vaultOwnSpaceNote()}
         </p>

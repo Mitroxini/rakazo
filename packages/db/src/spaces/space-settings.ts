@@ -21,6 +21,22 @@ type CopyClient = Pick<
   | "vaultCredential"
 >;
 
+/**
+ * Set on deployments where every Space keeps its own vault for each member, so credentials saved
+ * in one Space never reach bots in another.
+ */
+export function spaceOwnVaults(source: NodeJS.ProcessEnv = process.env): boolean {
+  return source.SPACE_OWN_VAULTS?.trim() === "true";
+}
+
+/** A Space that must keep its own vault was asked to use the account's. */
+export class OwnVaultRequiredError extends ClientError {
+  constructor() {
+    super("BAD_REQUEST", "Each Space keeps its own vault");
+    this.name = "OwnVaultRequiredError";
+  }
+}
+
 /** The settings this Space replaces with its own for the member. */
 export async function spaceSettingOverrides(
   prisma: OverrideClient,
@@ -31,6 +47,7 @@ export async function spaceSettingOverrides(
     select: { setting: true },
   });
   const saved = new Set(rows.map((row) => row.setting));
+  if (spaceOwnVaults()) saved.add("credentials");
   return SpaceSettingSchema.options.filter((setting) => saved.has(setting));
 }
 
@@ -45,6 +62,7 @@ export async function settingsTarget(
   requested?: SettingsScope,
 ): Promise<SettingsScope> {
   if (requested) return requested;
+  if (setting === "credentials" && spaceOwnVaults()) return "space";
   const row = await prisma.spaceSettingOverride.findUnique({
     where: { spaceId_userId_setting: { spaceId: scope.spaceId, userId: scope.userId, setting } },
     select: { setting: true },
@@ -79,8 +97,7 @@ export async function setSpaceSettingOverride(
   setting: SpaceSetting,
   enabled: boolean,
 ): Promise<SpaceSetting[]> {
-  // Each Space always keeps its own vault, so one client's credentials never reach another's bots.
-  if (setting === "credentials" && !enabled) throw new OwnVaultRequiredError();
+  if (setting === "credentials" && !enabled && spaceOwnVaults()) throw new OwnVaultRequiredError();
   return withTransactionRetry(() =>
     prisma.$transaction(
       async (tx) => {
@@ -104,13 +121,6 @@ export async function setSpaceSettingOverride(
       { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
     ),
   );
-}
-
-export class OwnVaultRequiredError extends ClientError {
-  constructor() {
-    super("BAD_REQUEST", "Each Space keeps its own vault");
-    this.name = "OwnVaultRequiredError";
-  }
 }
 
 async function clearSpaceCopy(tx: CopyClient, scope: Scope, setting: SpaceSetting) {

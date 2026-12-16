@@ -1,4 +1,4 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";
 import { asSystem } from "../database/row-security.js";
@@ -6,6 +6,7 @@ import {
   OwnVaultRequiredError,
   setSpaceSettingOverride,
   settingsTarget,
+  spaceSettingOverrides,
 } from "./space-settings.js";
 import { createSpaceForMember } from "./spaces.js";
 
@@ -20,14 +21,21 @@ describePostgres("Own vault in every Space (PostgreSQL)", () => {
   let system: PrismaClient;
   let close: () => Promise<void>;
 
+  const previous = process.env.SPACE_OWN_VAULTS;
+  beforeAll(() => {
+    process.env.SPACE_OWN_VAULTS = "true";
+  });
+
   afterAll(async () => {
+    if (previous === undefined) delete process.env.SPACE_OWN_VAULTS;
+    else process.env.SPACE_OWN_VAULTS = previous;
     if (!system) return;
     await system.organization.deleteMany({ where: { id: organizationId } });
     await system.user.deleteMany({ where: { id: userId } });
     await close();
   });
 
-  it("gives each new membership its own vault and keeps it", async () => {
+  it("gives every Space its own vault when the deployment asks, and keeps it", async () => {
     const db = createDb(databaseUrl!);
     system = asSystem(db.prisma);
     close = async () => {
@@ -65,6 +73,7 @@ describePostgres("Own vault in every Space (PostgreSQL)", () => {
 
     for (const spaceId of [homeSpaceId, client.id]) {
       expect(await settingsTarget(system, { userId, spaceId }, "credentials")).toBe("space");
+      expect(await spaceSettingOverrides(system, { userId, spaceId })).toEqual(["credentials"]);
       await expect(
         setSpaceSettingOverride(system, { userId, spaceId }, "credentials", false),
       ).rejects.toBeInstanceOf(OwnVaultRequiredError);

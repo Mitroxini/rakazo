@@ -155,24 +155,21 @@ export function SpaceSettingOverrides({
                   </>
                 }
                 control={
-                  // Each Space always keeps its own vault, so there is no going back to the account's.
-                  id === "credentials" && custom ? null : (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      aria-label={
-                        custom ? t`Use account settings for ${label}` : t`Customize ${label}`
-                      }
-                      disabled={override.pending || busy}
-                      onClick={() =>
-                        custom && resetConfirmation
-                          ? setConfirmingReset(id)
-                          : override.run({ setting: id, enabled: !custom })
-                      }
-                    >
-                      {custom ? t`Use account settings` : t`Customize`}
-                    </Button>
-                  )
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    aria-label={
+                      custom ? t`Use account settings for ${label}` : t`Customize ${label}`
+                    }
+                    disabled={override.pending || busy}
+                    onClick={() =>
+                      custom && resetConfirmation
+                        ? setConfirmingReset(id)
+                        : override.run({ setting: id, enabled: !custom })
+                    }
+                  >
+                    {custom ? t`Use account settings` : t`Customize`}
+                  </Button>
                 }
               >
                 {custom ? <div className="pt-3">{panel()}</div> : null}

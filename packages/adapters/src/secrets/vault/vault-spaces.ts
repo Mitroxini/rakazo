@@ -1,4 +1,5 @@
 import type { Prisma, PrismaClient } from "@rakazo/db";
+import { spaceOwnVaults } from "@rakazo/db";
 
 type Client = PrismaClient | Prisma.TransactionClient;
 
@@ -16,6 +17,7 @@ export type AccountVaultBot = {
  * ones included. It reads across Spaces, so the caller runs it as a named system read.
  */
 export async function accountVaultSpaces(client: Client, userId: string) {
+  if (spaceOwnVaults()) return [];
   const [memberships, ownVaults] = await Promise.all([
     client.spaceMember.findMany({
       where: { userId, space: { deletingAt: null } },
