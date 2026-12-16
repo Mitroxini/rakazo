@@ -5551,6 +5551,10 @@ msgstr "No se pudo guardar la configuración de la computadora"
 msgid "Could not save group"
 msgstr "No se pudo guardar el grupo"
 
+#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
+msgid "Could not save ID"
+msgstr "No se pudo guardar el ID"
+
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Could not save model"
@@ -8384,6 +8388,15 @@ msgstr "Listo"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Icon set"
 msgstr "Conjunto de íconos"
+
+#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
+msgid "ID"
+msgstr "ID"
+
+#: apps/mobile/app/new-space.tsx
+#: apps/web/src/pages/shell/create-delete-dialogs.tsx
+msgid "ID (optional)"
+msgstr "ID (opcional)"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"

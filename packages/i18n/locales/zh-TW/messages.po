@@ -5552,6 +5552,10 @@ msgstr "無法儲存電腦設定"
 msgid "Could not save group"
 msgstr "無法儲存群組"
 
+#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
+msgid "Could not save ID"
+msgstr "無法儲存 ID"
+
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Could not save model"
@@ -8385,6 +8389,15 @@ msgstr "我做完了"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Icon set"
 msgstr "圖示集"
+
+#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
+msgid "ID"
+msgstr "ID"
+
+#: apps/mobile/app/new-space.tsx
+#: apps/web/src/pages/shell/create-delete-dialogs.tsx
+msgid "ID (optional)"
+msgstr "ID（選填）"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"

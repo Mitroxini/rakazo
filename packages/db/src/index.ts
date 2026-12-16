@@ -84,6 +84,7 @@ export * from "./spaces/organization-changes.js";
 export * from "./spaces/organization-items.js";
 export * from "./spaces/organization-members.js";
 export * from "./spaces/organizations.js";
+export * from "./spaces/set-space-external-id.js";
 export * from "./spaces/space-changes.js";
 export * from "./spaces/space-external-id.js";
 export * from "./spaces/space-invites.js";
