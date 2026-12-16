@@ -234,46 +234,13 @@ it("shows a lone Space's overrides only once one is customized", async () => {
   await vi.waitFor(() => expect(button("Use account settings for Voice")).not.toBeNull());
 });
 
-it("asks before going back to the defaults deletes the Space's own vault", async () => {
+it("keeps the Space's own vault, with no way back to the account's", async () => {
   spaceSettings.overrides.mockResolvedValue(["credentials"]);
-  spaceSettings.setOverride.mockResolvedValue([]);
   await render();
   await vi.waitFor(() =>
     expect(container.querySelector('[data-testid="credentials-panel"]')).not.toBeNull(),
   );
-  expect(new Set(panels)).toEqual(new Set(["credentials:space"]));
-  const dialog = () => container.querySelector('[data-testid="confirm-dialog"]');
-
-  // A credential still saving would land in the vault being deleted, so the reset waits for it.
-  await click("Start saving");
-  expect(button("Use account settings for Vault")?.disabled).toBe(true);
-  await click("Finish saving");
-  expect(button("Use account settings for Vault")?.disabled).toBe(false);
-
-  await click("Use account settings for Vault");
-  expect(spaceSettings.setOverride).not.toHaveBeenCalled();
-  expect(dialog()?.textContent).toContain("Delete this Space's credentials?");
-  const cancel = [...(dialog()?.querySelectorAll("button") ?? [])].find(
-    (item) => item.textContent === "Cancel",
-  );
-  await act(async () => cancel?.click());
-  expect(dialog()).toBeNull();
-  expect(spaceSettings.setOverride).not.toHaveBeenCalled();
-
-  await click("Use account settings for Vault");
-  const confirm = [...(dialog()?.querySelectorAll("button") ?? [])].find(
-    (item) => item.textContent === "Delete",
-  );
-  await act(async () => confirm?.click());
-  expect(spaceSettings.setOverride).toHaveBeenCalledWith({
-    setting: "credentials",
-    enabled: false,
-  });
-  await vi.waitFor(() =>
-    expect(container.querySelector('[data-testid="credentials-panel"]')).toBeNull(),
-  );
-  expect(dialog()).toBeNull();
-  expect(button("Customize Vault")).not.toBeNull();
+  expect(button("Use account settings for Vault")).toBeNull();
 });
 
 it("keeps the row as it was when customizing fails", async () => {

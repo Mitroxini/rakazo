@@ -352,7 +352,7 @@ type AlertButton = { text: string; style?: string; onPress?: () => void };
 const alertButton = (text: string) =>
   (state.alert.mock.lastCall![2] as AlertButton[]).find((button) => button.text === text)!;
 
-it("opens the Vault for the Space, and deletes its credentials only once confirmed", async () => {
+it("opens the Vault for the Space, which then keeps its own vault", async () => {
   await press(control("Customize Vault")!);
   expect(state.rpc).toHaveBeenCalledWith(
     "spaceSettings/setOverride",
@@ -363,27 +363,7 @@ it("opens the Vault for the Space, and deletes its credentials only once confirm
     pathname: "/vault",
     params: { spaceId: "space-other" },
   });
-  state.rpc.mockClear();
-
-  await act(async () => control("Customize Vault")!.click());
-  expect(state.alert).toHaveBeenCalledWith(
-    "Delete this Space's credentials?",
-    undefined,
-    expect.any(Array),
-  );
-  expect(alertButton("Delete").style).toBe("destructive");
-  await act(async () => alertButton("Cancel").onPress?.());
-  expect(state.rpc).not.toHaveBeenCalled();
-  expect(control("Customize Vault")?.checked).toBe(true);
-
-  await act(async () => control("Customize Vault")!.click());
-  await act(async () => alertButton("Delete").onPress?.());
-  expect(state.rpc).toHaveBeenCalledWith(
-    "spaceSettings/setOverride",
-    { setting: "credentials", enabled: false },
-    spaceContext,
-  );
-  expect(control("Customize Vault")?.checked).toBe(false);
+  expect(control("Customize Vault")).toBeFalsy();
 });
 
 it("turns other settings off without asking", async () => {

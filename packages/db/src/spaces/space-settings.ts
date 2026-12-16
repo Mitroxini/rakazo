@@ -1,5 +1,6 @@
 import type { SettingsScope, SpaceSetting } from "@rakazo/contracts";
 import { SpaceSettingSchema } from "@rakazo/contracts";
+import { ClientError } from "@rakazo/core";
 import type { PrismaClient } from "../database/client.js";
 import { Prisma } from "../database/client.js";
 import { withTransactionRetry } from "../database/transaction-retry.js";
@@ -78,6 +79,8 @@ export async function setSpaceSettingOverride(
   setting: SpaceSetting,
   enabled: boolean,
 ): Promise<SpaceSetting[]> {
+  // Each Space always keeps its own vault, so one client's credentials never reach another's bots.
+  if (setting === "credentials" && !enabled) throw new OwnVaultRequiredError();
   return withTransactionRetry(() =>
     prisma.$transaction(
       async (tx) => {
@@ -101,6 +104,13 @@ export async function setSpaceSettingOverride(
       { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
     ),
   );
+}
+
+export class OwnVaultRequiredError extends ClientError {
+  constructor() {
+    super("BAD_REQUEST", "Each Space keeps its own vault");
+    this.name = "OwnVaultRequiredError";
+  }
 }
 
 async function clearSpaceCopy(tx: CopyClient, scope: Scope, setting: SpaceSetting) {

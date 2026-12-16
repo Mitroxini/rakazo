@@ -16,7 +16,7 @@ import {
 } from "@rakazo/contracts";
 import { vaultBotsChoosable } from "@rakazo/core";
 import { fetchFresh, writeSaved } from "@rakazo/core/query";
-import { vaultSaveNotice } from "@rakazo/i18n/vault";
+import { vaultOwnSpaceNote, vaultSaveNotice } from "@rakazo/i18n/vault";
 import {
   Button,
   DropdownMenu,
@@ -372,6 +372,12 @@ export function VaultSettings({
 
   return (
     <section data-testid="vault" className="space-y-3">
+      {/* Every Space keeps its own vault, so bots never use these account items. */}
+      {everySpace ? (
+        <p data-testid="vault-own-space-note" className="text-body-sm text-muted-foreground">
+          {vaultOwnSpaceNote()}
+        </p>
+      ) : null}
       <div className="flex items-center justify-between gap-3">
         <SectionHeading variant="heading">
           <Trans>Items</Trans>
