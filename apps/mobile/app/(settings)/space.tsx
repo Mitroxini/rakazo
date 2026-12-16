@@ -100,32 +100,29 @@ export default function SpaceSettings() {
         chevron={opens ? "right" : undefined}
         onPress={opens ? () => open(opens) : undefined}
         trailing={
-          // Each Space always keeps its own vault, so there is no going back to the account's.
-          setting === "credentials" && customized ? undefined : (
-            <NativeSwitch
-              key={kept}
-              accessibilityLabel={t`Customize ${ph({ setting: title })}`}
-              value={customized}
-              // A Space's mode save holds its Approvals switch, so it can't land after a reset.
-              disabled={!overrides || pending || (setting === "confirmations" && approvals.pending)}
-              onValueChange={(next) => {
-                // A Space's own vault is deleted with its override, so turning it off asks first.
-                if (setting !== "credentials" || next) return void customize(setting, next);
-                Alert.alert(t`Delete this Space's credentials?`, undefined, [
-                  {
-                    text: t`Cancel`,
-                    style: "cancel",
-                    onPress: () => setKept((count) => count + 1),
-                  },
-                  {
-                    text: t`Delete`,
-                    style: "destructive",
-                    onPress: () => void customize(setting, false),
-                  },
-                ]);
-              }}
-            />
-          )
+          <NativeSwitch
+            key={kept}
+            accessibilityLabel={t`Customize ${ph({ setting: title })}`}
+            value={customized}
+            // A Space's mode save holds its Approvals switch, so it can't land after a reset.
+            disabled={!overrides || pending || (setting === "confirmations" && approvals.pending)}
+            onValueChange={(next) => {
+              // A Space's own vault is deleted with its override, so turning it off asks first.
+              if (setting !== "credentials" || next) return void customize(setting, next);
+              Alert.alert(t`Delete this Space's credentials?`, undefined, [
+                {
+                  text: t`Cancel`,
+                  style: "cancel",
+                  onPress: () => setKept((count) => count + 1),
+                },
+                {
+                  text: t`Delete`,
+                  style: "destructive",
+                  onPress: () => void customize(setting, false),
+                },
+              ]);
+            }}
+          />
         }
       />
     );
