@@ -5551,10 +5551,6 @@ msgstr "Nie udało się zapisać ustawień komputera"
 msgid "Could not save group"
 msgstr "Nie udało się zapisać grupy"
 
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "Could not save ID"
-msgstr "Nie udało się zapisać identyfikatora"
-
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Could not save model"
@@ -8388,15 +8384,6 @@ msgstr "Gotowe"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Icon set"
 msgstr "Zestaw ikon"
-
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "ID"
-msgstr "Identyfikator"
-
-#: apps/mobile/app/new-space.tsx
-#: apps/web/src/pages/shell/create-delete-dialogs.tsx
-msgid "ID (optional)"
-msgstr "Identyfikator (opcjonalnie)"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"

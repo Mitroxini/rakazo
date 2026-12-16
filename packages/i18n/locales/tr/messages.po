@@ -5551,10 +5551,6 @@ msgstr "Bilgisayar ayarları kaydedilemedi"
 msgid "Could not save group"
 msgstr "Grup kaydedilemedi"
 
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "Could not save ID"
-msgstr "Kimlik kaydedilemedi"
-
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Could not save model"
@@ -8388,15 +8384,6 @@ msgstr "Bitirdim"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Icon set"
 msgstr "Simge seti"
-
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "ID"
-msgstr "Kimlik"
-
-#: apps/mobile/app/new-space.tsx
-#: apps/web/src/pages/shell/create-delete-dialogs.tsx
-msgid "ID (optional)"
-msgstr "Kimlik (isteğe bağlı)"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"

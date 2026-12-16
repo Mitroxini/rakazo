@@ -5551,10 +5551,6 @@ msgstr "컴퓨터 설정을 저장하지 못했습니다"
 msgid "Could not save group"
 msgstr "그룹을 저장하지 못했습니다."
 
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "Could not save ID"
-msgstr "ID를 저장할 수 없습니다"
-
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Could not save model"
@@ -8388,15 +8384,6 @@ msgstr "조작 끝내기"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Icon set"
 msgstr "아이콘 세트"
-
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "ID"
-msgstr "ID"
-
-#: apps/mobile/app/new-space.tsx
-#: apps/web/src/pages/shell/create-delete-dialogs.tsx
-msgid "ID (optional)"
-msgstr "ID(선택 사항)"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"

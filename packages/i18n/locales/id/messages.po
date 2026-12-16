@@ -5545,10 +5545,6 @@ msgstr "Tidak dapat menyimpan pengaturan komputer"
 msgid "Could not save group"
 msgstr "Tidak dapat menyimpan grup"
 
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "Could not save ID"
-msgstr "Tidak dapat menyimpan ID"
-
 #: apps/mobile/components/models/media-model-settings.tsx
 #: apps/web/src/pages/onboarding/use-onboarding-model.ts
 msgid "Could not save model"
@@ -8382,15 +8378,6 @@ msgstr "Saya selesai"
 #: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "Icon set"
 msgstr "Set ikon"
-
-#: apps/web/src/pages/settings/SpaceExternalIdRow.tsx
-msgid "ID"
-msgstr "ID"
-
-#: apps/mobile/app/new-space.tsx
-#: apps/web/src/pages/shell/create-delete-dialogs.tsx
-msgid "ID (optional)"
-msgstr "ID (opsional)"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
