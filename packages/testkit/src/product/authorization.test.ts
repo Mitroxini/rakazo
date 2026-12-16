@@ -422,6 +422,7 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["meetingCalendar/disconnect", {}],
       ["spaces/create", { name: "Nope" }],
       ["spaces/rename", { spaceId: "missing-space", name: "Nope" }],
+      ["spaces/setExternalId", { spaceId: "missing-space", externalId: "Nope" }],
       ["spaces/remove", { spaceId: "missing-space" }],
       ["spaces/members/list", { spaceId: "missing-space" }],
       ["spaces/members/add", { spaceId: "missing-space", userId: "missing-user" }],

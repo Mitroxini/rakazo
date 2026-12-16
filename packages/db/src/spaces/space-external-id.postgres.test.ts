@@ -2,7 +2,8 @@ import { afterAll, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";
 import { asSystem } from "../database/row-security.js";
-import { SpaceExternalIdTakenError, setSpaceExternalIdForMember } from "./space-external-id.js";
+import { setSpaceExternalIdForMember } from "./set-space-external-id.js";
+import { SpaceExternalIdTakenError } from "./space-external-id.js";
 import { createSpaceForMember } from "./spaces.js";
 
 const databaseUrl = process.env.DATABASE_URL;
