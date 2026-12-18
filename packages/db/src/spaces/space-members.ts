@@ -19,6 +19,7 @@ import { createPendingSteeringRun } from "../threads/thread-steering.js";
 import type { RunTeardownTarget } from "./groups.js";
 import { snapshotRunTeardownTargets } from "./groups.js";
 import { OrganizationAdminRequiredError, organizationRole } from "./organization-members.js";
+import { sharedSpaceVaults } from "./space-settings.js";
 import {
   lockSpaceDeletion,
   MAX_SPACES_PER_MEMBER,
@@ -639,7 +640,16 @@ async function departSpace(
           const own = { spaceId, userId };
           await tx.botSecret.deleteMany({ where: own });
           // Their vault for this Space only; the account vault every Space uses stays theirs.
-          await tx.vaultCredential.deleteMany({ where: own });
+          // A vault they keep for the whole Space stays with the Space.
+          const keepsSharedVault =
+            sharedSpaceVaults() &&
+            (
+              await tx.space.findUnique({
+                where: { id: spaceId },
+                select: { vaultKeeperId: true },
+              })
+            )?.vaultKeeperId === userId;
+          if (!keepsSharedVault) await tx.vaultCredential.deleteMany({ where: own });
           await tx.botMcpServer.deleteMany({
             where: { spaceId, OR: [{ userId }, { server: { userId } }] },
           });
@@ -654,7 +664,7 @@ async function departSpace(
           await tx.agentSkillSpace.deleteMany({ where: own });
           // The bots they chose here for their account vault's items. An item they limited here
           // stays limited, so rejoining never opens it to every bot.
-          await tx.vaultCredentialBot.deleteMany({ where: own });
+          if (!keepsSharedVault) await tx.vaultCredentialBot.deleteMany({ where: own });
           await tx.mcpOAuthSession.deleteMany({ where: own });
           await tx.modelOAuthSession.deleteMany({ where: own });
           await tx.connection.deleteMany({ where: own });

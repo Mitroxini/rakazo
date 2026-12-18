@@ -993,6 +993,9 @@ model Space {
   /// The organization's own reference for this Space, such as a client code. Unique per
   /// organization ignoring case (index in migration 20270131000000_space_external_id).
   externalId                  String?
+  /// With SHARED_SPACE_VAULTS, the member whose vault rows hold this Space's one shared vault.
+  /// Set at first use and never moved, as each item's stored value is bound to it.
+  vaultKeeperId               String?
   memberships                 SpaceMember[]
   invites                     SpaceInvite[]
   bots                        Bot[]

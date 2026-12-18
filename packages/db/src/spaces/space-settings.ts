@@ -26,7 +26,52 @@ type CopyClient = Pick<
  * in one Space never reach bots in another.
  */
 export function spaceOwnVaults(source: NodeJS.ProcessEnv = process.env): boolean {
-  return source.SPACE_OWN_VAULTS?.trim() === "true";
+  return source.SPACE_OWN_VAULTS?.trim() === "true" || sharedSpaceVaults(source);
+}
+
+/**
+ * Set on deployments where each Space keeps one vault for all its members, which every bot in the
+ * Space uses whoever it works for. Implies `spaceOwnVaults`.
+ */
+export function sharedSpaceVaults(source: NodeJS.ProcessEnv = process.env): boolean {
+  return source.SHARED_SPACE_VAULTS?.trim() === "true";
+}
+
+/**
+ * The member whose Space vault rows are the Space's shared vault, chosen at first use: its
+ * longest-standing owner, else its longest-standing member. Undefined when vaults aren't shared.
+ * A keeper whose account is gone took the vault with it, so the next use picks another.
+ */
+export async function spaceVaultKeeper(
+  client: Pick<PrismaClient, "$queryRaw">,
+  spaceId: string,
+): Promise<string | undefined> {
+  if (!sharedSpaceVaults()) return undefined;
+  const rows = await client.$queryRaw<Array<{ keeper: string }>>`
+    SELECT s."vaultKeeperId" AS keeper FROM "spaces" s
+    JOIN "user" u ON u.id = s."vaultKeeperId"
+    WHERE s.id = ${spaceId}
+  `;
+  if (rows[0]) return rows[0].keeper;
+  const chosen = await client.$queryRaw<Array<{ keeper: string }>>`
+    UPDATE "spaces" s SET "vaultKeeperId" = (
+      SELECT m."userId" FROM "space_members" m
+      WHERE m."spaceId" = s.id
+      ORDER BY ('owner' = ANY(string_to_array(replace(m.role, ' ', ''), ','))) DESC, m."createdAt" ASC, m.id ASC
+      LIMIT 1
+    )
+    WHERE s.id = ${spaceId}
+      AND (s."vaultKeeperId" IS NULL
+        OR NOT EXISTS (SELECT 1 FROM "user" u WHERE u.id = s."vaultKeeperId"))
+    RETURNING s."vaultKeeperId" AS keeper
+  `;
+  if (chosen[0]?.keeper) return chosen[0].keeper;
+  // Another call chose first.
+  const again = await client.$queryRaw<Array<{ keeper: string | null }>>`
+    SELECT "vaultKeeperId" AS keeper FROM "spaces" WHERE id = ${spaceId}
+  `;
+  if (!again[0]?.keeper) throw new Error("Space has no member to keep its vault");
+  return again[0].keeper;
 }
 
 /** A Space that must keep its own vault was asked to use the account's. */
