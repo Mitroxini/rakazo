@@ -17490,3 +17490,42 @@ msgstr "データ保持なし"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "郵便番号"
+
+#. placeholder {0}: perWeek(member.effectiveBudgetUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} (default)"
+msgstr "{0}（デフォルト）"
+
+#. placeholder {0}: money(usd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} a week"
+msgstr "週 {0}"
+
+#. placeholder {0}: money(member.spentUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} spent this week"
+msgstr "今週の使用額 {0}"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Amount in USD per week"
+msgstr "1 週間あたりの金額（USD）"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Could not save weekly budget"
+msgstr "週間予算を保存できませんでした"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Everyone"
+msgstr "全員"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "No limit"
+msgstr "上限なし"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Use default"
+msgstr "デフォルトを使用"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Weekly AI budget"
+msgstr "週間 AI 予算"
