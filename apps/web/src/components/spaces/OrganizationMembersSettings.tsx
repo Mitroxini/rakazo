@@ -29,6 +29,7 @@ import { useCopyInviteLink } from "../../lib/spaces/use-copy-invite-link";
 import { ConfirmDialog } from "../ConfirmDialog";
 import { SettingsPageHeader } from "../settings/SettingsPageHeader";
 import { SettingsGroup } from "../settings/SettingsRows";
+import { OrganizationWeeklyBudgets } from "./OrganizationWeeklyBudgets";
 import { PersonRow } from "./PersonRow";
 
 type Change =
@@ -227,6 +228,7 @@ export function OrganizationMembersSettings({
           {errorText(change.error)}
         </p>
       ) : null}
+      <OrganizationWeeklyBudgets organizationId={organizationId} />
       {allowedDomains && (canManage || allowedDomains.length > 0) ? (
         <section className="space-y-2.5" aria-labelledby={domainsHeading}>
           <SectionHeading variant="heading" id={domainsHeading}>

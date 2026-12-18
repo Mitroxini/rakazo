@@ -742,6 +742,7 @@ model Organization {
   referredBy   Referral?           @relation("ReferredOrganization")
   referrals    Referral[]          @relation("ReferrerOrganization")
   organizationLogins OrganizationLogin[]
+  weeklyBudget OrganizationWeeklyBudget?
   mcpServers   McpServer[]
   connections  Connection[]
   secrets      Secret[]
@@ -961,11 +962,33 @@ model Member {
   role             String
   createdAt        DateTime
   spaceMemberships SpaceMember[]
+  weeklyBudget     MemberWeeklyBudget?
 
   @@unique([organizationId, userId])
   @@index([organizationId])
   @@index([userId])
   @@map("member")
+}
+
+/// With MEMBER_WEEKLY_BUDGETS, the most each member may spend on company-paid model calls in a
+/// week, unless their own `MemberWeeklyBudget` says otherwise. No row: no default limit.
+model OrganizationWeeklyBudget {
+  organizationId String       @id
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  amountMicros   BigInt
+  updatedAt      DateTime     @updatedAt
+
+  @@map("organization_weekly_budgets")
+}
+
+/// One member's weekly budget in USD micros, in place of the organization's default.
+model MemberWeeklyBudget {
+  memberId     String   @id
+  member       Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  amountMicros BigInt
+  updatedAt    DateTime @updatedAt
+
+  @@map("member_weekly_budgets")
 }
 
 model Space {

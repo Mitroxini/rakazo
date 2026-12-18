@@ -24,6 +24,7 @@ export * from "./billing/sandbox-allowance.js";
 export * from "./billing/spending.js";
 export * from "./billing/usage.js";
 export * from "./billing/usage-breakdown.js";
+export * from "./billing/weekly-budgets.js";
 export * from "./bots/approval-settings.js";
 export * from "./bots/bot-access.js";
 export * from "./bots/bot-email-address.js";

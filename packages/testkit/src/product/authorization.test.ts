@@ -451,6 +451,8 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["organizations/vault/create", { origin: "https://example.test", name: "Test", botIds: [] }],
       ["organizations/vault/setAgents", { loginId: "missing-login", botIds: [] }],
       ["organizations/vault/remove", { loginId: "missing-login" }],
+      ["organizations/budgets/list", { organizationId: "missing-organization" }],
+      ["organizations/budgets/set", { organizationId: "missing-organization", amountUsd: 10 }],
       ["organizations/create", { name: "Nope" }],
       ["organizations/rename", { organizationId: "missing-organization", name: "Nope" }],
       ["organizations/remove", { organizationId: "missing-organization" }],

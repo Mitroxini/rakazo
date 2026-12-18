@@ -59,6 +59,10 @@ export const MODEL_UNPRICED_FOR_CREDITS_ERROR =
 /** An operator-set usage ceiling; buying credits does not lift it. */
 export const MODEL_CREDIT_CAP_REACHED_ERROR = "Usage limit reached. Contact support to continue.";
 
+/** A member's weekly model budget (MEMBER_WEEKLY_BUDGETS) is spent. */
+export const WEEKLY_BUDGET_REACHED_ERROR =
+  "Your weekly AI budget is used up. It refills on Monday, or an admin can raise it.";
+
 /** A run in a billing organization without a paid plan, credits, or free period. */
 export const MODEL_ACCESS_REQUIRED_RUN_ERROR = "Subscribe in Billing to keep running bots.";
 
@@ -155,6 +159,7 @@ const APP_RUN_ERRORS = new Set([
   ...MODEL_CONNECTION_RUN_ERRORS,
   MODEL_ACCESS_REQUIRED_RUN_ERROR,
   MODEL_CREDIT_CAP_REACHED_ERROR,
+  WEEKLY_BUDGET_REACHED_ERROR,
   COMPUTER_RATE_LIMIT_ERROR,
   COMPUTER_PROVIDER_UNAVAILABLE_ERROR,
   COMPUTER_UNRESPONSIVE_ERROR,

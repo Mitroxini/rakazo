@@ -25,6 +25,7 @@ import {
   HostedModelCreditsRequiredError,
   hostedModelCreditObserver,
 } from "../../models/credits/model-credit-observer.js";
+import { withWeeklyBudget } from "../../models/credits/weekly-budget-observer.js";
 import type { SavedDeploymentModel } from "../../models/deployment-model.js";
 import {
   loadAdminDeploymentModelKey,
@@ -186,6 +187,15 @@ export async function modelCreditBillingEnabled(
 }
 
 export async function resolveModelKey(...args: Parameters<typeof resolveModelKeyMaterial>) {
+  const [deps, userId, spaceId] = args;
+  return withWeeklyBudget(
+    deps.prisma,
+    { userId, spaceId },
+    await resolveModelKeyUnbudgeted(...args),
+  );
+}
+
+async function resolveModelKeyUnbudgeted(...args: Parameters<typeof resolveModelKeyMaterial>) {
   const [deps, userId, spaceId, , provider] = args;
   const selectedConnection = args[7]?.connectionId;
   if (selectedConnection?.startsWith(ORGANIZATION_MODEL_CONNECTION_PREFIX)) {
@@ -268,6 +278,16 @@ export async function resolveModelKey(...args: Parameters<typeof resolveModelKey
 }
 
 export async function resolveOrganizationModelKey(
+  ...args: Parameters<typeof resolveOrganizationModelKeyUnbudgeted>
+) {
+  return withWeeklyBudget(
+    args[0].prisma,
+    args[1],
+    await resolveOrganizationModelKeyUnbudgeted(...args),
+  );
+}
+
+async function resolveOrganizationModelKeyUnbudgeted(
   deps: Pick<ExecutorDeps, "prisma" | "secretStore" | "mcpAllowPrivateEndpoint">,
   scope: { userId: string; spaceId: string },
   connectionId: string,
