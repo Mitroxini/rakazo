@@ -17490,3 +17490,42 @@ msgstr "Retenção zero de dados"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "CEP ou código postal"
+
+#. placeholder {0}: perWeek(member.effectiveBudgetUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} (default)"
+msgstr "{0} (padrão)"
+
+#. placeholder {0}: money(usd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} a week"
+msgstr "{0} por semana"
+
+#. placeholder {0}: money(member.spentUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} spent this week"
+msgstr "{0} gastos nesta semana"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Amount in USD per week"
+msgstr "Valor em USD por semana"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Could not save weekly budget"
+msgstr "Não foi possível salvar o orçamento semanal"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Everyone"
+msgstr "Todos"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "No limit"
+msgstr "Sem limite"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Use default"
+msgstr "Usar padrão"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Weekly AI budget"
+msgstr "Orçamento semanal de IA"

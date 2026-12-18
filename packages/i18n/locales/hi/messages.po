@@ -17490,3 +17490,42 @@ msgstr "ज़ीरो डेटा रिटेंशन"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "ZIP या पिन कोड"
+
+#. placeholder {0}: perWeek(member.effectiveBudgetUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} (default)"
+msgstr "{0} (डिफ़ॉल्ट)"
+
+#. placeholder {0}: money(usd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} a week"
+msgstr "{0} प्रति सप्ताह"
+
+#. placeholder {0}: money(member.spentUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} spent this week"
+msgstr "इस सप्ताह {0} खर्च हुए"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Amount in USD per week"
+msgstr "प्रति सप्ताह USD में राशि"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Could not save weekly budget"
+msgstr "साप्ताहिक बजट सहेजा नहीं जा सका"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Everyone"
+msgstr "सभी"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "No limit"
+msgstr "कोई सीमा नहीं"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Use default"
+msgstr "डिफ़ॉल्ट इस्तेमाल करें"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Weekly AI budget"
+msgstr "साप्ताहिक AI बजट"

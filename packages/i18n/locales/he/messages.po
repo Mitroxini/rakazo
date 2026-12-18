@@ -17490,3 +17490,42 @@ msgstr "ללא שמירת נתונים"
 #: apps/web/src/components/vault/VaultItemEditor.tsx
 msgid "ZIP or postal code"
 msgstr "מיקוד"
+
+#. placeholder {0}: perWeek(member.effectiveBudgetUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} (default)"
+msgstr "{0} (ברירת מחדל)"
+
+#. placeholder {0}: money(usd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} a week"
+msgstr "{0} בשבוע"
+
+#. placeholder {0}: money(member.spentUsd)
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "{0} spent this week"
+msgstr "הוצאו {0} השבוע"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Amount in USD per week"
+msgstr "סכום בדולרים לשבוע"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Could not save weekly budget"
+msgstr "לא ניתן לשמור את התקציב השבועי"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Everyone"
+msgstr "כולם"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "No limit"
+msgstr "ללא הגבלה"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Use default"
+msgstr "שימוש בברירת המחדל"
+
+#: apps/web/src/components/spaces/OrganizationWeeklyBudgets.tsx
+msgid "Weekly AI budget"
+msgstr "תקציב AI שבועי"
