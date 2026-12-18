@@ -274,6 +274,8 @@ async function mirrorVault(
     vault: await settingsTarget(deps.prisma, scope, "credentials", scope.vault),
   };
   const vault = await vaultFields(deps.prisma, owner);
+  // A person's password manager stays theirs: it is never copied into a vault the Space shares.
+  if (vault.userId !== scope.userId) return;
   const marked = await loadMirrorMark(deps, vault.userId, vault.spaceId);
   if (
     marked === mirrorPlan(origins, connections, catalogs).mark ||

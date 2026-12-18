@@ -369,6 +369,7 @@ export * from "./secrets/secret-store-factory.js";
 export * from "./secrets/secrets.js";
 export * from "./secrets/vault/page-share-secrets.js";
 export { listVaultItemUses } from "./secrets/vault/vault-activity.js";
+export { shareSpaceVaultItems } from "./secrets/vault/vault-share.js";
 export {
   isUnreadableVaultValue,
   migrateVaultValues,

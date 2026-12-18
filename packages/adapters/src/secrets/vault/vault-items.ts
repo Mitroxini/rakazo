@@ -268,7 +268,7 @@ export async function listVaultItems(
 /** Whether each item is limited in this Space, and the bots chosen here. */
 async function itemBotsHere(prisma: PrismaClient, scope: BotSecretScope, credentialIds: string[]) {
   const here = {
-    userId: scope.userId,
+    userId: (await vaultFields(prisma, scope)).userId,
     spaceId: scope.spaceId,
     credentialId: { in: credentialIds },
   };

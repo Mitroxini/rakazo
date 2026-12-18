@@ -13,6 +13,7 @@ import {
   lockSpaceSettings,
   runAsSystemInTransaction,
   settingsTarget,
+  spaceVaultKeeper,
 } from "@rakazo/db";
 import { accountVaultSpaces } from "./vault-spaces.js";
 
@@ -32,18 +33,22 @@ export type BotSecretScope = {
    */
   everySpace?: boolean;
 };
-type VaultClient = Pick<PrismaClient, "spaceSettingOverride">;
+type VaultClient = Pick<PrismaClient, "spaceSettingOverride" | "$queryRaw">;
 
 /**
  * Orders a vault write after any change of vault (the member's settings lock) and after every
- * other write by the member, since Spaces without their own vault share the account's.
+ * other write by the member, since Spaces without their own vault share the account's, and after
+ * every other member's write to a shared Space vault.
  */
 export async function lockVault(
-  tx: Pick<Prisma.TransactionClient, "$queryRaw">,
+  tx: Pick<Prisma.TransactionClient, "$queryRaw" | "spaceSettingOverride">,
   scope: BotSecretScope,
 ) {
   await lockSpaceSettings(tx, scope);
   await tx.$queryRaw`SELECT id FROM "user" WHERE id = ${scope.userId} FOR UPDATE`;
+  const { userId } = await vaultFields(tx, scope);
+  if (userId !== scope.userId)
+    await tx.$queryRaw`SELECT id FROM "user" WHERE id = ${userId} FOR UPDATE`;
 }
 
 export const SPACE_VAULT_NOT_IN_USE = "This Space uses the account vault";
@@ -108,10 +113,15 @@ export async function assertVaultInUse(client: VaultClient, scope: BotSecretScop
   }
 }
 
-/** The vault rows a call reads and writes: the account's (no Space) or the Space's own. */
+/**
+ * The vault rows a call reads and writes: the account's (no Space) or the Space's own, which is
+ * the keeper's rows when the Space's members share one vault.
+ */
 export async function vaultFields(client: VaultClient, scope: BotSecretScope) {
   const target = await settingsTarget(client, scope, "credentials", scope.vault);
-  return { userId: scope.userId, spaceId: target === "space" ? scope.spaceId : null };
+  if (target !== "space") return { userId: scope.userId, spaceId: null };
+  const keeper = await spaceVaultKeeper(client, scope.spaceId);
+  return { userId: keeper ?? scope.userId, spaceId: scope.spaceId };
 }
 
 // Blocked items, and ones chosen for other bots, are still redacted, through
@@ -163,7 +173,8 @@ export async function saveItemBots(
   if (!bots || scope.botId) return;
   if (scope.everySpace && (await vaultFields(tx, scope)).spaceId === null)
     return saveItemBotsInEverySpace(tx, scope, credentialId, bots);
-  const owner = { userId: scope.userId, spaceId: scope.spaceId };
+  // A shared Space vault's limits and bots are its keeper's, as its items are.
+  const owner = { userId: (await vaultFields(tx, scope)).userId, spaceId: scope.spaceId };
   // A choice of bots is never kept without the limit it serves, so the two can't drift apart.
   if (bots.allBots) {
     await tx.vaultCredentialLimit.deleteMany({ where: { ...owner, credentialId } });
