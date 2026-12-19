@@ -80,6 +80,10 @@ export const TABLE_PLANS: Readonly<Record<string, TablePlan>> = {
   // Organizations and members
   organization: { organization: `id = ANY($3)` },
   member: { organization: `"organizationId" = ANY($3) AND ${OWN}` },
+  organization_weekly_budgets: { organization: `"organizationId" = ANY($3)` },
+  member_weekly_budgets: {
+    organization: `"memberId" IN (SELECT m.id FROM member m WHERE m."organizationId" = ANY($3) AND m."userId" = ANY($2))`,
+  },
   user: { user: `id = ANY($2) OR id = ANY($4)` },
   account: { user: OWN, cleared: ["accessToken", "refreshToken", "idToken"] },
   signup_surveys: byUser,
