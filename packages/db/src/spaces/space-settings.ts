@@ -203,6 +203,7 @@ async function copyAccountIntoSpace(tx: CopyClient, scope: Scope, setting: Space
           credentialId: row.credentialId,
           voiceId: row.voiceId,
           speechModel: row.speechModel,
+          realtimeModel: row.realtimeModel,
           isDefault: row.isDefault,
         })),
       });

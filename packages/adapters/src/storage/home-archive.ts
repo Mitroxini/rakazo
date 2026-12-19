@@ -1,3 +1,5 @@
+import type { Hash } from "node:crypto";
+import { createHash } from "node:crypto";
 import { constants } from "node:fs";
 import type { FileHandle } from "node:fs/promises";
 import { lstat, mkdir, open, readdir, realpath } from "node:fs/promises";
@@ -66,6 +68,8 @@ export async function* packHome(
   limits: HomeArchiveLimits = DEFAULT_HOME_ARCHIVE_LIMITS,
   /** What a save may hold; the read bounds above never raise it. */
   saveLimits: WorkspaceExportLimits = WORKSPACE_SAVE_LIMITS,
+  onEntry?: (relative: string) => void,
+  reuse?: ReadonlySet<string>,
 ): AsyncGenerator<Buffer> {
   limits = {
     maxBytes: Math.min(limits.maxBytes, saveLimits.maxBytes),
@@ -83,6 +87,8 @@ export async function* packHome(
       counts,
       limits,
       saveLimits.maxFiles,
+      onEntry,
+      reuse,
     );
     yield Buffer.from([END]);
   }
@@ -109,6 +115,8 @@ async function* packDirectory(
   counts: { bytes: number; entries: number; files: number },
   limits: HomeArchiveLimits,
   maxFiles: number,
+  onEntry?: (relative: string) => void,
+  reuse?: ReadonlySet<string>,
 ): AsyncGenerator<Buffer> {
   const entries = await readdir(directory).catch(skipVanished([] as string[]));
   for (const name of entries.sort()) {
@@ -121,6 +129,7 @@ async function* packDirectory(
     if (info.isDirectory()) {
       if (visited.has(resolved) || (await isTaggedCacheDirectory(resolved))) continue;
       countEntry(counts, 0, limits);
+      onEntry?.(relative);
       yield entryHeader(DIRECTORY, relative);
       yield* packDirectory(
         root,
@@ -130,6 +139,8 @@ async function* packDirectory(
         counts,
         limits,
         maxFiles,
+        onEntry,
+        reuse,
       );
     } else if (info.isFile()) {
       if (++counts.files > maxFiles) throw new WorkspaceTooLargeError("files");
@@ -138,10 +149,22 @@ async function* packDirectory(
       try {
         const opened = await handle.stat();
         countEntry(counts, opened.size, limits);
+        onEntry?.(relative);
         const header = entryHeader(FILE, relative);
         const meta = Buffer.alloc(10);
         meta.writeUInt16BE(opened.mode & 0o777, 0);
         meta.writeBigUInt64BE(BigInt(opened.size), 2);
+        // Restore-only wire extension. Stored archives never contain references.
+        if (reuse?.size && opened.size) {
+          const hash = createHash("sha256").update(relative).update("\0");
+          for await (const part of readExactly(handle, opened.size)) hash.update(part);
+          const digest = hash.digest();
+          if (reuse.has(digest.toString("hex"))) {
+            header[0] = 3;
+            yield Buffer.concat([header, meta, digest]);
+            continue;
+          }
+        }
         yield Buffer.concat([header, meta]);
         yield* readExactly(handle, opened.size);
       } finally {
@@ -245,7 +268,7 @@ export async function unpackHome(
   limits: HomeArchiveLimits = DEFAULT_HOME_ARCHIVE_LIMITS,
   signal?: AbortSignal,
 ): Promise<void> {
-  await readArchive(
+  await readHomeArchive(
     source,
     limits,
     {
@@ -286,16 +309,18 @@ export async function unpackHome(
 export async function checkHomeArchive(
   source: AsyncIterable<Uint8Array>,
   limits: HomeArchiveLimits = DEFAULT_HOME_ARCHIVE_LIMITS,
+  onEntry?: (relative: string) => void,
 ): Promise<{ entries: number; bytes: number }> {
-  return readArchive(source, limits, {
-    directory: async () => undefined,
-    file: async (_relative, _mode, body) => {
+  return readHomeArchive(source, limits, {
+    directory: async (relative) => onEntry?.(relative),
+    file: async (relative, _mode, body) => {
+      onEntry?.(relative);
       for await (const _chunk of body);
     },
   });
 }
 
-async function readArchive(
+export async function readHomeArchive(
   source: AsyncIterable<Uint8Array>,
   limits: HomeArchiveLimits,
   sink: {
@@ -392,5 +417,17 @@ class ByteReader {
 
   async atEnd(): Promise<boolean> {
     return !(await this.fill());
+  }
+}
+
+export async function* hashHomeArchive<T extends Uint8Array>(
+  source: AsyncIterable<T>,
+  hash: Hash,
+  signal?: AbortSignal,
+): AsyncGenerator<T> {
+  for await (const chunk of source) {
+    signal?.throwIfAborted();
+    hash.update(chunk);
+    yield chunk;
   }
 }
