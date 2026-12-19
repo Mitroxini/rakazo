@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PrismaClient } from "../database/client.js";
 import { createDb } from "../database/client.js";
+import { asSystem } from "../database/row-security.js";
 import {
   assertWithinWeeklyBudget,
   listWeeklyBudgets,
@@ -25,7 +26,7 @@ describePostgres("weekly model budgets (PostgreSQL)", () => {
   let close: () => Promise<void>;
 
   async function spend(costUsd: number, createdAt: string, billing: string | null = "deployment") {
-    await prisma.usageRecord.create({
+    await asSystem(prisma).usageRecord.create({
       data: {
         spaceId,
         userId: memberId,
@@ -73,7 +74,7 @@ describePostgres("weekly model budgets (PostgreSQL)", () => {
 
   afterAll(async () => {
     if (!prisma) return;
-    await prisma.usageRecord.deleteMany({ where: { spaceId } });
+    await asSystem(prisma).usageRecord.deleteMany({ where: { spaceId } });
     await prisma.organization.deleteMany({ where: { id: organizationId } });
     await prisma.user.deleteMany({ where: { id: { in: [ownerId, memberId] } } });
     await close();
